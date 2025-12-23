@@ -136,3 +136,7 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Cursor AI协作规则系统
+.cursorGrowth/
+.cursor/backup/
