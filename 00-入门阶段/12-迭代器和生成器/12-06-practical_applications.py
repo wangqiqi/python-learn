@@ -286,6 +286,9 @@ def magic_state_machine():
         elif command == "重置":
             state = "待机"
             print("🔄 魔法已重置为待机状态！")
+        elif command == "停止":
+            print("🛑 魔法状态机已停止！")
+            break
         else:
             print(f"❓ 未知命令: {command}")
 
@@ -322,8 +325,12 @@ print("\n发送'释放'命令（此时应该触发超级释放）：")
 state = state_machine.send("释放")
 print(f"当前状态: {state}")
 
-print("\n关闭状态机：")
-state_machine.close()
+print("\n发送'停止'命令：")
+try:
+    state_machine.send("停止")
+except StopIteration:
+    print("魔法状态机已正常停止")
+
 print()
 
 # 魔法师的最佳实践

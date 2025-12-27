@@ -103,7 +103,11 @@ print(f"初始: {next(sm_coroutine)}")
 print(f"启动: {sm_coroutine.send('start')}")
 print(f"暂停: {sm_coroutine.send('pause')}")
 print(f"恢复: {sm_coroutine.send('resume')}")
-print(f"停止: {sm_coroutine.send('stop')}")
+try:
+    result = sm_coroutine.send('stop')
+    print(f"停止: {result}")
+except StopIteration:
+    print("停止: 协程已正常结束")
 
 # 4. 协程的异常处理
 print("\n4. 协程的异常处理:")
