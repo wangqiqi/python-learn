@@ -14,14 +14,16 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法词典的奇妙世界！✨")
     print("正在打开魔法书...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法书已完全打开！\n")
+
 
 show_magic_intro()
 
@@ -138,18 +140,18 @@ students = {
     "哈利波特": {
         "age": 18,
         "score": 95,
-        "courses": ["黑魔法防御术", "魔药学", "变形术"]
+        "courses": ["黑魔法防御术", "魔药学", "变形术"],
     },
     "赫敏格兰杰": {
         "age": 18,
         "score": 98,
-        "courses": ["魔咒学", "古代魔文", "算术占卜"]
+        "courses": ["魔咒学", "古代魔文", "算术占卜"],
     },
     "罗恩韦斯莱": {
         "age": 18,
         "score": 75,
-        "courses": ["飞行课", "保护神奇生物", "草药学"]
-    }
+        "courses": ["飞行课", "保护神奇生物", "草药学"],
+    },
 }
 
 # 访问嵌套词典中的值

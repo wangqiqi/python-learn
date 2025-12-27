@@ -18,10 +18,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -29,12 +31,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -42,10 +46,13 @@ def show_magic_intro():
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
     animate_text("欢迎来到Python魔法学院 - 循环控制魔法课堂！", 0.05)
     time.sleep(0.5)
-    animate_text("在这里，你将学习如何使用break和continue来掌控循环的魔法流程！", 0.05)
+    animate_text(
+        "在这里，你将学习如何使用break和continue来掌控循环的魔法流程！", 0.05
+    )
     time.sleep(0.5)
     animate_text("掌握这些魔法咒语，让你的循环更加灵活和强大！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()
@@ -81,7 +88,7 @@ commands = ["开始", "设置", "状态", "退出"]
 
 for cmd in commands:
     print_with_delay(f"  > 用户输入：{cmd}")
-    
+
     if cmd == "开始":
         print_with_delay("  🚀 程序开始运行...")
     elif cmd == "设置":
@@ -91,13 +98,17 @@ for cmd in commands:
     elif cmd == "退出":
         print_with_delay("  👋 收到退出命令，正在退出程序...")
         break  # 退出循环，结束程序
-    
+
     print_with_delay("  等待下一个命令...")
 
 # continue语句的使用
 show_title("🚶 continue语句的使用")
-print_with_delay("continue语句用于跳过当前循环的剩余部分，直接进入下一次循环。")
-print_with_delay("当你想跳过某些特定情况，但不想完全结束循环时，可以使用continue语句。")
+print_with_delay(
+    "continue语句用于跳过当前循环的剩余部分，直接进入下一次循环。"
+)
+print_with_delay(
+    "当你想跳过某些特定情况，但不想完全结束循环时，可以使用continue语句。"
+)
 
 # 示例3：使用continue跳过特定元素
 print_with_delay("\n示例3：跳过偶数，只处理奇数")
@@ -109,7 +120,7 @@ for num in numbers:
     if num % 2 == 0:
         print_with_delay(f"  ⏭️ 跳过偶数：{num}")
         continue  # 跳过当前循环的剩余部分，进入下一次循环
-    
+
     # 如果是奇数，执行下面的代码
     print_with_delay(f"  🔢 处理奇数：{num}")
 
@@ -123,13 +134,15 @@ for score in scores:
     if score < 60:
         print_with_delay(f"  ❌ 成绩{score}不及格，不记录")
         continue  # 跳过不及格的成绩
-    
+
     # 如果成绩及格，执行下面的代码
     print_with_delay(f"  ✅ 成绩{score}及格，已记录")
 
 # break和continue在while循环中的应用
 show_title("🔄 break和continue在while循环中的应用")
-print_with_delay("break和continue同样适用于while循环，可以帮助你控制while循环的执行流程。")
+print_with_delay(
+    "break和continue同样适用于while循环，可以帮助你控制while循环的执行流程。"
+)
 
 # 示例5：在while循环中使用break
 print_with_delay("\n示例5：在while循环中使用break")
@@ -140,7 +153,7 @@ attempt = 1
 
 while attempt <= max_attempts:
     print_with_delay(f"\n第{attempt}次尝试登录：")
-    
+
     # 模拟用户输入
     if attempt == 3:
         username = "admin"
@@ -148,10 +161,10 @@ while attempt <= max_attempts:
     else:
         username = "guest"
         password = "wrong"
-    
+
     print_with_delay(f"  用户名：{username}")
     print_with_delay(f"  密码：{'*' * len(password)}")
-    
+
     # 验证用户名和密码
     if username == "admin" and password == "123456":
         print_with_delay("  🎉 登录成功！")
@@ -162,7 +175,7 @@ while attempt <= max_attempts:
             print_with_delay(f"  你还有{max_attempts - attempt}次尝试机会")
         else:
             print_with_delay("  你已经用完了所有尝试机会")
-    
+
     attempt += 1
 
 # 示例6：在while循环中使用continue
@@ -177,7 +190,7 @@ print_with_delay("游戏开始！请输入移动命令（上/下/左/右/退出�
 
 while command_count < max_commands:
     command_count += 1
-    
+
     # 模拟用户输入
     if command_count == 1:
         command = "上"
@@ -187,16 +200,16 @@ while command_count < max_commands:
         command = "右"
     elif command_count == 4:
         command = "退出"
-    
+
     print_with_delay(f"\n> 你的命令是：{command}")
-    
+
     if command == "退出":
         print_with_delay("  👋 退出游戏，再见！")
         break  # 退出游戏
     elif command not in valid_commands:
         print_with_delay("  ❌ 无效命令！请重新输入。")
         continue  # 跳过无效命令，等待下一个命令
-    
+
     # 处理有效命令
     print_with_delay(f"  ✅ 执行移动：{command}")
 
@@ -206,7 +219,14 @@ print_with_delay("让我们看看break和continue在实际编程中的应用场�
 
 # 示例7：查找特定文件
 print_with_delay("\n示例7：在文件列表中查找特定文件")
-files = ["README.md", "config.json", "data.csv", "app.py", "notes.txt", "main.py"]
+files = [
+    "README.md",
+    "config.json",
+    "data.csv",
+    "app.py",
+    "notes.txt",
+    "main.py",
+]
 search_file = "app.py"
 
 print_with_delay(f"在以下文件列表中查找'{search_file}'：")
@@ -236,7 +256,7 @@ for num in data:
     if num <= 0:
         print_with_delay(f"  ⏭️ 跳过非正数：{num}")
         continue  # 跳过非正数
-    
+
     # 处理正数
     print_with_delay(f"  🔢 处理正数：{num}")
     sum_positive += num
@@ -255,14 +275,20 @@ show_title("⚠️ break和continue的注意事项")
 print_with_delay("使用break和continue时，需要特别注意以下几点：")
 print_with_delay("✅ break语句只会退出当前所在的循环，不会退出外层循环")
 print_with_delay("✅ continue语句只会跳过当前循环的剩余部分，不会跳过外层循环")
-print_with_delay("✅ 过度使用break和continue可能会使代码逻辑变得复杂，应谨慎使用")
-print_with_delay("✅ 在某些情况下，可以使用其他方式（如条件判断）代替break和continue")
+print_with_delay(
+    "✅ 过度使用break和continue可能会使代码逻辑变得复杂，应谨慎使用"
+)
+print_with_delay(
+    "✅ 在某些情况下，可以使用其他方式（如条件判断）代替break和continue"
+)
 
 # 总结
 show_title("📝 break和continue总结")
 print_with_delay("通过本示例，你已经学会了：")
 print_with_delay("✅ break语句的作用：立即退出整个循环")
-print_with_delay("✅ continue语句的作用：跳过当前循环的剩余部分，进入下一次循环")
+print_with_delay(
+    "✅ continue语句的作用：跳过当前循环的剩余部分，进入下一次循环"
+)
 print_with_delay("✅ 如何在for循环中使用break和continue")
 print_with_delay("✅ 如何在while循环中使用break和continue")
 print_with_delay("✅ break和continue的实际应用场景")

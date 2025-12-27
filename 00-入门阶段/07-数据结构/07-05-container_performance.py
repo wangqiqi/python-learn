@@ -12,17 +12,19 @@
 - 练习时注意运行环境对性能测试的影响
 - 可尝试自行设计其他操作的性能测试
 """
-import time
 import random
+import time
+
 
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法容器性能竞技场！✨")
     print("正在准备魔法测试...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法测试准备完毕！\n")
+
 
 show_magic_intro()
 
@@ -42,11 +44,13 @@ time.sleep(0.5)
 
 sizes = [100, 1000, 10000, 100000]
 
+
 def prepare_data(size):
     """准备特定大小的数据集"""
     data = list(range(size))
     random.shuffle(data)
     return data
+
 
 # 5.2 查找元素的速度对决
 print("\n🧙‍♂️ 5.2 查找元素的速度对决")
@@ -61,29 +65,31 @@ for size in sizes:
     # 准备数据
     data = prepare_data(size)
     target = data[-1]  # 查找最后一个元素（最坏情况）
-    
+
     # 创建不同的容器
     data_list = data
     data_set = set(data)
     data_dict = {i: i for i in data}
-    
+
     # 测试列表查找
     start_time = time.time()
     result = target in data_list
     list_time = time.time() - start_time
-    
+
     # 测试集合查找
     start_time = time.time()
     result = target in data_set
     set_time = time.time() - start_time
-    
+
     # 测试字典查找
     start_time = time.time()
     result = target in data_dict
     dict_time = time.time() - start_time
-    
+
     # 打印结果
-    print(f"{size:10} | {list_time:14.8f} | {set_time:13.8f} | {dict_time:13.8f}")
+    print(
+        f"{size:10} | {list_time:14.8f} | {set_time:13.8f} | {dict_time:13.8f}"
+    )
 
 print("\n✨ 查找速度结论：")
 print("1. 列表的查找速度随数据集大小线性增长")
@@ -107,30 +113,32 @@ print("---------|--------------|-------------|-------------")
 for size in sizes:
     # 准备数据
     data = prepare_data(size)
-    
+
     # 测试列表添加
     data_list = []
     start_time = time.time()
     for item in data:
         data_list.append(item)
     list_add_time = time.time() - start_time
-    
+
     # 测试集合添加
     data_set = set()
     start_time = time.time()
     for item in data:
         data_set.add(item)
     set_add_time = time.time() - start_time
-    
+
     # 测试字典添加
     data_dict = {}
     start_time = time.time()
     for item in data:
         data_dict[item] = item
     dict_add_time = time.time() - start_time
-    
+
     # 打印结果
-    print(f"{size:10} | {list_add_time:14.8f} | {set_add_time:13.8f} | {dict_add_time:13.8f}")
+    print(
+        f"{size:10} | {list_add_time:14.8f} | {set_add_time:13.8f} | {dict_add_time:13.8f}"
+    )
 
 # 测试删除元素速度
 print("\n===== 删除元素速度测试 =====")
@@ -140,7 +148,7 @@ print("---------|--------------|-------------|-------------")
 for size in sizes:
     # 准备数据
     data = prepare_data(size)
-    
+
     # 测试列表删除（最坏情况：从开头删除）
     data_list = data.copy()
     start_time = time.time()
@@ -148,25 +156,27 @@ for size in sizes:
         if data_list:
             del data_list[0]
     list_del_time = time.time() - start_time
-    
+
     # 测试集合删除
     data_set = set(data)
     start_time = time.time()
-    for item in data[:min(1000, size)]:  # 对大集合限制删除次数
+    for item in data[: min(1000, size)]:  # 对大集合限制删除次数
         if item in data_set:
             data_set.remove(item)
     set_del_time = time.time() - start_time
-    
+
     # 测试字典删除
     data_dict = {i: i for i in data}
     start_time = time.time()
-    for item in data[:min(1000, size)]:  # 对大集合限制删除次数
+    for item in data[: min(1000, size)]:  # 对大集合限制删除次数
         if item in data_dict:
             del data_dict[item]
     dict_del_time = time.time() - start_time
-    
+
     # 打印结果
-    print(f"{size:10} | {list_del_time:14.8f} | {set_del_time:13.8f} | {dict_del_time:13.8f}")
+    print(
+        f"{size:10} | {list_del_time:14.8f} | {set_del_time:13.8f} | {dict_del_time:13.8f}"
+    )
 
 time.sleep(1)
 
@@ -184,7 +194,9 @@ print("\n✨ 内存占用结论：")
 print("1. 列表是最节省内存的容器（简单存储元素）")
 print("2. 集合和字典需要额外的内存来存储哈希表结构")
 print("3. 字典比集合占用更多内存（存储键值对）")
-print("4. 随着数据量增加，集合和字典的内存优势（虽然绝对占用更大，但查找效率更高）更为明显")
+print(
+    "4. 随着数据量增加，集合和字典的内存优势（虽然绝对占用更大，但查找效率更高）更为明显"
+)
 
 time.sleep(1)
 

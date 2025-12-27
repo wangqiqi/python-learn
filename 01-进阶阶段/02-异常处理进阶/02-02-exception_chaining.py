@@ -6,10 +6,11 @@ Python魔法学院 - 异常处理进阶示例代码
 """
 
 # ========== 异常链 ==========
-print("\n" + "="*50 + " 异常链（Exception Chaining） " + "="*50)
+print("\n" + "=" * 50 + " 异常链（Exception Chaining） " + "=" * 50)
 
 # 1. 隐式异常链
 print("1. 隐式异常链示例:")
+
 
 def process_data(data):
     try:
@@ -20,6 +21,7 @@ def process_data(data):
         # 在处理异常时发生新异常，隐式链会保留原始异常
         raise RuntimeError("数据处理失败") from e
 
+
 try:
     result = process_data("abc")
 except RuntimeError as e:
@@ -29,6 +31,7 @@ except RuntimeError as e:
 
 # 2. 显式异常链
 print("\n2. 显式异常链示例:")
+
 
 def validate_age(age_str):
     try:
@@ -42,6 +45,7 @@ def validate_age(age_str):
         # 显式指定异常链
         raise ValueError(f"无效的年龄输入: '{age_str}'") from e
 
+
 try:
     age = validate_age("-5")
 except ValueError as e:
@@ -52,6 +56,7 @@ except ValueError as e:
 # 3. 重新引发异常
 print("\n3. 重新引发异常:")
 
+
 def divide_numbers(a, b):
     try:
         return a / b
@@ -60,6 +65,7 @@ def divide_numbers(a, b):
         # 重新引发，保留原始异常信息
         raise
 
+
 def safe_divide(a, b):
     try:
         return divide_numbers(a, b)
@@ -67,6 +73,7 @@ def safe_divide(a, b):
         print(f"在safe_divide中捕获: {e}")
         # 可以选择添加额外信息后重新引发
         raise ZeroDivisionError(f"安全除法失败: {a}/{b}") from e
+
 
 try:
     result = safe_divide(10, 0)
@@ -78,12 +85,14 @@ except ZeroDivisionError as e:
 # 4. 抑制异常链
 print("\n4. 抑制异常链:")
 
+
 def risky_operation():
     try:
         return 1 / 0
     except ZeroDivisionError:
         # 使用 raise ... from None 来抑制异常链
         raise ValueError("操作失败，但不显示原始异常") from None
+
 
 try:
     risky_operation()
@@ -93,6 +102,7 @@ except ValueError as e:
 
 # 5. 异常链的完整示例
 print("\n5. 异常链的完整示例:")
+
 
 class DataProcessor:
     def __init__(self, data_source):
@@ -124,6 +134,7 @@ class DataProcessor:
         except ValueError as e:
             raise RuntimeError("数据处理过程中发生错误") from e
 
+
 # 测试异常链
 processor = DataProcessor("valid")
 try:
@@ -133,7 +144,7 @@ except RuntimeError as e:
     print(f"运行时错误: {e}")
     if e.__cause__:
         print(f"原因: {e.__cause__}")
-        if hasattr(e.__cause__, '__cause__') and e.__cause__.__cause__:
+        if hasattr(e.__cause__, "__cause__") and e.__cause__.__cause__:
             print(f"根本原因: {e.__cause__.__cause__}")
 
 # 测试连接错误
@@ -146,7 +157,7 @@ except RuntimeError as e:
     if e.__cause__:
         print(f"原因: {e.__cause__}")
 
-print("\n" + "="*30 + " 异常链最佳实践 " + "="*30)
+print("\n" + "=" * 30 + " 异常链最佳实践 " + "=" * 30)
 print("1. 使用 'from e' 保留异常链")
 print("2. 使用 'from None' 抑制异常链")
 print("3. 重新引发时保留上下文信息")

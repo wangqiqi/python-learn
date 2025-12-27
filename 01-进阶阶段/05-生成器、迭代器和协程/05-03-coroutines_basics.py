@@ -6,12 +6,13 @@ Python魔法学院 - 生成器、迭代器和协程示例代码
 """
 
 # ========== 协程基础 ==========
-print("\n" + "="*50 + " 协程基础 " + "="*50)
+print("\n" + "=" * 50 + " 协程基础 " + "=" * 50)
 
 # 1. 协程的概念
 print("1. 协程的概念:")
 
-print("""
+print(
+    """
 协程（Coroutine）是一种更通用的子程序形式：
 
 传统子程序（函数）：
@@ -29,19 +30,22 @@ print("""
 - 生成器是协程的一种特殊形式
 - 所有生成器都是协程，但不是所有协程都是生成器
 - 协程更注重协作和状态管理
-""")
+"""
+)
 
 # 2. 简单的协程示例
 print("\n2. 简单的协程示例:")
 
+
 def simple_coroutine():
     """简单的协程"""
     print("协程启动")
-    x = (yield "协程已准备好")
+    x = yield "协程已准备好"
     print(f"协程收到: {x}")
-    y = (yield f"处理了 {x}")
+    y = yield f"处理了 {x}"
     print(f"协程再次收到: {y}")
     return f"协程结束，结果: {x} + {y} = {x + y}"
+
 
 print("简单协程演示:")
 coroutine = simple_coroutine()
@@ -62,12 +66,13 @@ except StopIteration as e:
 # 3. 协程的状态管理
 print("\n3. 协程的状态管理:")
 
+
 def state_machine_coroutine():
     """状态机协程"""
     state = "INIT"
 
     while True:
-        command = (yield f"当前状态: {state}")
+        command = yield f"当前状态: {state}"
 
         if state == "INIT":
             if command == "start":
@@ -90,6 +95,7 @@ def state_machine_coroutine():
                 state = "STOPPED"
                 break
 
+
 print("状态机协程演示:")
 sm_coroutine = state_machine_coroutine()
 
@@ -102,15 +108,16 @@ print(f"停止: {sm_coroutine.send('stop')}")
 # 4. 协程的异常处理
 print("\n4. 协程的异常处理:")
 
+
 def exception_handling_coroutine():
     """处理异常的协程"""
     try:
         while True:
             try:
-                value = (yield "准备接收数据")
+                value = yield "准备接收数据"
                 if not isinstance(value, (int, float)):
                     raise TypeError(f"期望数字类型，收到 {type(value)}")
-                result = value ** 2
+                result = value**2
                 yield f"{value} 的平方是 {result}"
 
             except ValueError as e:
@@ -123,6 +130,7 @@ def exception_handling_coroutine():
     except GeneratorExit:
         print("协程被关闭")
         # 执行清理工作
+
 
 print("异常处理协程演示:")
 eh_coroutine = exception_handling_coroutine()
@@ -143,24 +151,27 @@ eh_coroutine.close()
 # 5. 协程的协作
 print("\n5. 协程的协作:")
 
+
 def producer_coroutine(consumer):
     """生产者协程"""
     for i in range(5):
         data = f"数据-{i}"
         print(f"生产者: 生成 {data}")
-        response = (yield data)
+        response = yield data
         consumer.send(data)
         print(f"生产者: 收到响应 {response}")
+
 
 def consumer_coroutine():
     """消费者协程"""
     processed_count = 0
     while True:
-        data = (yield f"已处理 {processed_count} 项数据")
+        data = yield f"已处理 {processed_count} 项数据"
         print(f"消费者: 接收到 {data}")
         # 模拟处理
         processed_count += 1
         print(f"消费者: {data} 处理完成")
+
 
 print("协程协作演示:")
 consumer = consumer_coroutine()
@@ -184,6 +195,7 @@ consumer.close()
 # 6. 协程的生命周期
 print("\n6. 协程的生命周期:")
 
+
 def lifecycle_coroutine():
     """演示协程生命周期的协程"""
     print("协程: 创建")
@@ -199,6 +211,7 @@ def lifecycle_coroutine():
         return "协程: 被强制结束"
     finally:
         print("协程: 最终清理（总是执行）")
+
 
 print("协程生命周期演示:")
 
@@ -224,6 +237,7 @@ error_coroutine.close()  # 强制关闭
 # 7. 协程的实际应用模式
 print("\n7. 协程的实际应用模式:")
 
+
 # 事件处理协程
 def event_handler():
     """事件处理器协程"""
@@ -232,7 +246,7 @@ def event_handler():
 
     try:
         while True:
-            event = (yield f"已处理 {events_handled} 个事件")
+            event = yield f"已处理 {events_handled} 个事件"
 
             if event:
                 events_handled += 1
@@ -251,6 +265,7 @@ def event_handler():
     except GeneratorExit:
         print(f"事件处理器关闭，共处理 {events_handled} 个事件")
         print(f"事件日志: {event_log}")
+
 
 print("\n事件处理协程演示:")
 handler = event_handler()
@@ -294,7 +309,7 @@ disadvantages = """
 print(advantages)
 print(disadvantages)
 
-print("\n" + "="*30 + " 协程基础总结 " + "="*30)
+print("\n" + "=" * 30 + " 协程基础总结 " + "=" * 30)
 print("1. 协程是可以暂停和恢复的函数")
 print("2. 使用yield实现协程的基本功能")
 print("3. send()方法向协程发送数据")

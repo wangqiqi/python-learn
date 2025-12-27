@@ -14,14 +14,16 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法背包的奇妙世界！✨")
     print("正在打开魔法书...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法书已完全打开！\n")
+
 
 show_magic_intro()
 
@@ -91,7 +93,7 @@ time.sleep(0.5)
 students = [
     {"name": "哈利波特", "score": 95},
     {"name": "赫敏格兰杰", "score": 98},
-    {"name": "罗恩韦斯莱", "score": 75}
+    {"name": "罗恩韦斯莱", "score": 75},
 ]
 students.sort(key=lambda student: student["score"])
 print(f"按法力值排序的魔法师: {students}")

@@ -13,6 +13,7 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     """展示魔法学院的开场动画"""
@@ -21,15 +22,19 @@ def show_magic_intro():
         time.sleep(0.5)
         print("... 正在解锁返回值魔法 ...")
 
+
 show_magic_intro()
 
 time.sleep(0.8)
 print("\n===== 🎁 魔法的成果输出 =====")
-print("每一个魔法咒语都会产生一个结果，函数的返回值就是收集这个魔法成果的方式！")
+print(
+    "每一个魔法咒语都会产生一个结果，函数的返回值就是收集这个魔法成果的方式！"
+)
 
 # 示例1：带返回值的简单函数
 time.sleep(1)
 print("\n🧪 示例1：带返回值的魔法计算")
+
 
 def calculate_spell_power(base, multiplier):
     """计算魔法咒语的最终威力"""
@@ -37,6 +42,7 @@ def calculate_spell_power(base, multiplier):
     total_power = base * multiplier
     print(f"✨ 魔法计算完成！")
     return total_power  # 返回计算结果
+
 
 # 调用函数并获取返回值
 time.sleep(0.8)
@@ -47,10 +53,11 @@ print(f"🎯 魔法的最终威力是：{spell_power}！")
 time.sleep(1)
 print("\n🧪 示例2：魔法成果的应用")
 
+
 def create_magic_crystal(quality):
     """根据品质创建不同的魔法水晶"""
     print(f"💎 正在根据品质 '{quality}' 创造魔法水晶...")
-    
+
     if quality == "普通":
         return "💠 普通魔法水晶"
     elif quality == "稀有":
@@ -61,6 +68,7 @@ def create_magic_crystal(quality):
         return "🌈 传说魔法水晶"
     else:
         return "❓ 未知品质的水晶"
+
 
 # 使用返回值进行决策
 time.sleep(0.8)
@@ -81,6 +89,7 @@ else:
 time.sleep(1)
 print("\n🧪 示例3：强大的魔法，多个成果")
 
+
 def treasure_hunt():
     """探索宝藏，返回多种宝物"""
     print("🔍 正在探索古老的宝藏...")
@@ -88,14 +97,15 @@ def treasure_hunt():
     print("🏆 发现了一个神秘的宝箱！")
     time.sleep(0.8)
     print("✨ 宝箱打开了，里面有很多宝物！")
-    
+
     # 模拟发现的宝物
     gold = 100
     gems = 5
     magic_item = "隐身斗篷"
-    
+
     # 同时返回多个值
     return gold, gems, magic_item
+
 
 # 收集多个魔法成果
 time.sleep(0.8)
@@ -110,20 +120,24 @@ print(f"🪄 获得魔法物品：{treasure_item}")
 time.sleep(1)
 print("\n🧪 示例4：魔法成果的连锁反应")
 
+
 def prepare_ingredients():
     """准备魔法材料"""
     print("🧪 正在准备魔法材料...")
     return ["龙涎香", "月光草", "凤凰羽毛"]
 
+
 def mix_ingredients(ingredients):
     """混合魔法材料"""
     print(f"🔮 正在混合材料：{', '.join(ingredients)}")
-    return f"{'+'.join(ingredients)}的混合物"  
+    return f"{'+'.join(ingredients)}的混合物"
+
 
 def create_potion(mixture):
     """用混合物创造药水"""
     print(f"⚗️ 正在用{mixture}制作魔法药水...")
     return "🌟 高级治疗药水"
+
 
 # 返回值的连锁使用
 time.sleep(0.8)

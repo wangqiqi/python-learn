@@ -18,13 +18,15 @@
 """
 
 # 导入必要的魔法卷轴
-import time
 import random
+import time
+
 
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -32,16 +34,19 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 def print_magical_divider():
     """打印魔法风格的分隔线"""
     print("\n✨" + "✧" * 40 + "✨\n")
+
 
 def get_random_quote():
     """获取随机的魔法励志语录"""
@@ -50,9 +55,10 @@ def get_random_quote():
         "每个错误都是进步的阶梯！",
         "坚持练习，你将成为伟大的魔法师！",
         "耐心是成功的关键！",
-        "编程的魅力在于创造！"
+        "编程的魅力在于创造！",
     ]
     return random.choice(quotes)
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -60,10 +66,13 @@ def show_magic_intro():
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
     animate_text("欢迎来到Python魔法学院 - 魔法猜数字游戏！", 0.05)
     time.sleep(0.5)
-    animate_text("在这个神秘的魔法世界里，你需要运用智慧猜出隐藏的魔法数字...", 0.05)
+    animate_text(
+        "在这个神秘的魔法世界里，你需要运用智慧猜出隐藏的魔法数字...", 0.05
+    )
     time.sleep(0.5)
     animate_text("准备好了吗？让我们开始这场魔法冒险吧！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法游戏
 show_magic_intro()
@@ -80,12 +89,14 @@ show_title("⚔️ 选择难度")
 difficulties = {
     1: {"name": "魔法学徒", "attempts": 10},
     2: {"name": "高级魔法师", "attempts": 7},
-    3: {"name": "大魔导师", "attempts": 5}
+    3: {"name": "大魔导师", "attempts": 5},
 }
 
 print_with_delay("请选择你的魔法师等级（输入对应数字）：")
 for level, info in difficulties.items():
-    print_with_delay(f"  {level}. {info['name']} - {info['attempts']}次猜测机会")
+    print_with_delay(
+        f"  {level}. {info['name']} - {info['attempts']}次猜测机会"
+    )
 
 # 模拟用户选择难度（实际游戏中应该让用户输入）
 # 为了演示，我们默认选择魔法学徒难度
@@ -102,18 +113,20 @@ print_with_delay("💫 数字已锁定在1到100之间")
 print_with_delay("🎯 准备开始你的猜测吧！")
 
 # 开始游戏
-attempts_left = selected_difficulty['attempts']
+attempts_left = selected_difficulty["attempts"]
 guesses = []
 game_over = False
 
 while attempts_left > 0 and not game_over:
     print_magical_divider()
-    print_with_delay(f"🌟 第{selected_difficulty['attempts'] - attempts_left + 1}轮猜测 🌟")
+    print_with_delay(
+        f"🌟 第{selected_difficulty['attempts'] - attempts_left + 1}轮猜测 🌟"
+    )
     print_with_delay(f"剩余猜测次数：{attempts_left}")
-    
+
     # 模拟用户输入猜测的数字（实际游戏中应该让用户输入）
     # 为了演示，我们使用预设的猜测值
-    if selected_difficulty['name'] == "魔法学徒":
+    if selected_difficulty["name"] == "魔法学徒":
         # 魔法学徒难度的预设猜测值
         if len(guesses) == 0:
             guess = 50
@@ -125,16 +138,16 @@ while attempts_left > 0 and not game_over:
             guess = secret_number  # 第四次猜测正确
     else:
         # 其他难度也设置为在有限次数内猜对
-        if len(guesses) < selected_difficulty['attempts'] - 1:
+        if len(guesses) < selected_difficulty["attempts"] - 1:
             guess = random.randint(1, 100)
         else:
             guess = secret_number
-    
+
     print_with_delay(f"你猜测的数字是：{guess}")
-    
+
     # 将猜测添加到历史记录
     guesses.append(guess)
-    
+
     # 检查猜测是否正确
     if guess < secret_number:
         print_with_delay("📉 太小了！魔法数字比这更大")
@@ -146,7 +159,7 @@ while attempts_left > 0 and not game_over:
         print_with_delay("🎉 恭喜你！你猜对了魔法数字！")
         print_with_delay(f"✨ 神秘的魔法数字就是：{secret_number}")
         print_with_delay(f"你用了{len(guesses)}次就找到了答案！")
-        
+
         # 根据猜测次数给予评价
         if len(guesses) == 1:
             print_with_delay("🏆 太厉害了！你是天生的魔法师！")
@@ -156,9 +169,9 @@ while attempts_left > 0 and not game_over:
             print_with_delay("👍 做得不错！继续努力！")
         else:
             print_with_delay("✅ 恭喜你完成了挑战！")
-        
+
         game_over = True
-        
+
         # 显示魔法格言
         print_with_delay("\n📜 魔法格言：")
         print_with_delay(f"  '{get_random_quote()}'")
@@ -169,7 +182,7 @@ if attempts_left == 0 and not game_over:
     print_with_delay("😢 很遗憾！你用完了所有的猜测机会")
     print_with_delay(f"✨ 神秘的魔法数字是：{secret_number}")
     print_with_delay("📚 不要灰心，继续练习你的魔法感知能力！")
-    
+
     # 显示魔法鼓励
     print_with_delay("\n💪 魔法鼓励：")
     print_with_delay("  '失败是成功之母，每一次尝试都是魔法能量的积累！'")
@@ -185,11 +198,11 @@ if game_over:
     accuracy_sum = 0
     for i, g in enumerate(guesses[:-1]):  # 排除最后一次正确的猜测
         accuracy_sum += abs(g - secret_number)
-    
+
     if len(guesses) > 1:
         average_distance = accuracy_sum / (len(guesses) - 1)
         print_with_delay(f"平均每次猜测与目标的距离：{average_distance:.1f}")
-        
+
         # 根据平均距离给予评价
         if average_distance <= 5:
             print_with_delay("🎯 你的魔法感知力非常精准！")

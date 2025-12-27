@@ -13,15 +13,19 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python异常处理魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天我们将学习异常处理的最佳实践，\n让你的魔法代码更加健壮和优雅！\n")
+
+    print(
+        "🧙‍♂️ 今天我们将学习异常处理的最佳实践，\n让你的魔法代码更加健壮和优雅！\n"
+    )
+
 
 show_magic_intro()
 
@@ -30,29 +34,44 @@ print("学习异常处理的最佳实践，让你的魔法更加高效和强大�
 
 # 示例11：异常处理的最佳实践
 print("📜 正在学习'完美防护'最佳实践魔法...")
+
+
 def read_magic_spellbook(spellbook_path):
     """读取魔法咒语书，展示异常处理的最佳实践"""
     try:
         # 1. 验证参数，就像检查魔法书是否真实一样
         if not spellbook_path:
             raise ValueError("❌ 魔法错误：咒语书路径不能为空！")
-        
+
         # 2. 使用with语句自动管理资源
         with open(spellbook_path, "r", encoding="utf-8") as spellbook:
             spell = spellbook.read()
             return spell
     except FileNotFoundError:
         # 3. 捕获特定异常并提供有用的错误信息
-        raise FileNotFoundError(f"❌ 魔法错误：找不到咒语书 '{spellbook_path}'！它可能被其他魔法师借走了。")
+        raise FileNotFoundError(
+            f"❌ 魔法错误：找不到咒语书 '{spellbook_path}'！它可能被其他魔法师借走了。"
+        )
     except PermissionError:
         # 4. 捕获特定异常并提供有用的错误信息
-        raise PermissionError(f"❌ 魔法错误：没有权限读取咒语书 '{spellbook_path}'！这是一本受到魔法保护的书。")
+        raise PermissionError(
+            f"❌ 魔法错误：没有权限读取咒语书 '{spellbook_path}'！这是一本受到魔法保护的书。"
+        )
     except UnicodeDecodeError:
         # 5. 捕获特定异常并提供有用的错误信息
-        raise UnicodeDecodeError("utf-8", b"", 0, 1, f"❌ 魔法错误：咒语书 '{spellbook_path}' 不是有效的魔法文字编码！")
+        raise UnicodeDecodeError(
+            "utf-8",
+            b"",
+            0,
+            1,
+            f"❌ 魔法错误：咒语书 '{spellbook_path}' 不是有效的魔法文字编码！",
+        )
     except Exception as e:
         # 6. 捕获其他异常并添加上下文信息
-        raise RuntimeError(f"❌ 魔法错误：读取咒语书 '{spellbook_path}' 时发生未知异常！") from e
+        raise RuntimeError(
+            f"❌ 魔法错误：读取咒语书 '{spellbook_path}' 时发生未知异常！"
+        ) from e
+
 
 try:
     print("\n🧪 尝试读取一本神秘的咒语书：")
@@ -77,10 +96,13 @@ print("\n💡 提示：你可以参考前面的`MagicError`和它的子类来实
 print("\n🎉 恭喜你完成了异常处理魔法的学习！")
 print("现在你已经掌握了保护程序免受意外情况影响的强大魔法！")
 import time
+
 for i in range(5, 0, -1):
     print("✨ " * i, end="\r")
     time.sleep(0.3)
-print("\n🧙‍♂️ 记住：优秀的魔法师不仅要会施展强大的魔法，还要能优雅地处理魔法失误！")
+print(
+    "\n🧙‍♂️ 记住：优秀的魔法师不仅要会施展强大的魔法，还要能优雅地处理魔法失误！"
+)
 print("下次我们将学习更多的Python魔法，再见！👋")
 
 print("\n🏆 异常处理最佳实践总结：")

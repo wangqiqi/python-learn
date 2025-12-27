@@ -14,9 +14,10 @@
 - 掌握close()方法的正确使用时机
 - 练习构建基于生成器的协程模型
 """
-import time
-import sys
 import random
+import sys
+import time
+
 
 # 魔法加载动画
 def magic_loader(title):
@@ -27,6 +28,7 @@ def magic_loader(title):
         sys.stdout.write(f"\r✨ 魔法加载中 {'▓' * i}{'░' * (10 - i)} {i*10}% ")
         sys.stdout.flush()
     print("\n✅ 魔法加载完成！\n")
+
 
 # 欢迎来到魔法学院数据流动系
 print("# 🧙‍♂️ 欢迎来到Python魔法学院数据流动系\n")
@@ -46,13 +48,14 @@ print("## 🧪 魔法实践：使用send()方法\n")
 
 print("### 魔法实践1：双向通信的生成器\n")
 
+
 # 使用send()方法的生成器示例
 def magic_power_adjuster():
     """可以接收外部调整参数的魔法能量生成器"""
     print("魔法能量调节器已启动！")
     power = 10  # 初始魔法能量
     adjustment = yield power  # 生成初始能量并等待调整值
-    
+
     while True:
         if adjustment is not None:
             print(f"✨ 接收调整值: {adjustment}")
@@ -63,8 +66,9 @@ def magic_power_adjuster():
             elif power > 100:
                 power = 100
                 print("💥 魔法能量已达到最大值！")
-        
+
         adjustment = yield power  # 生成调整后的能量并等待下一个调整值
+
 
 # 测试send()方法
 print("创建魔法能量调节器：")
@@ -97,17 +101,18 @@ print()
 
 print("### 魔法实践2：交互式魔法咒语生成器\n")
 
+
 # 交互式魔法咒语生成器
 def interactive_spell_creator():
     """可以根据外部输入调整咒语强度的生成器"""
     print("交互式魔法咒语生成器已启动！")
     base_spell = "火焰球"
     intensity = 1  # 初始强度
-    
+
     # 生成第一个咒语
     spell = f"{base_spell} - 强度等级 {intensity}"
     feedback = yield spell
-    
+
     while True:
         if feedback is not None:
             if feedback == "增强":
@@ -121,10 +126,11 @@ def interactive_spell_creator():
                 print(f"✨ 咒语已更改为: {base_spell}！")
             else:
                 print(f"❓ 未知指令: {feedback}")
-        
+
         # 生成新的咒语
         spell = f"{base_spell} - 强度等级 {intensity}"
         feedback = yield spell
+
 
 # 测试交互式魔法咒语生成器
 print("创建交互式魔法咒语生成器：")
@@ -159,6 +165,7 @@ print("## 🧪 魔法实战：使用throw()和close()方法\n")
 
 print("### 魔法实践3：异常处理与资源清理\n")
 
+
 # 包含异常处理的生成器
 def resource_managed_generator():
     """展示异常处理和资源清理的生成器"""
@@ -172,6 +179,7 @@ def resource_managed_generator():
         # 可以在这里进行异常处理或资源清理
     finally:
         print("🧹 生成器资源已清理")
+
 
 # 测试throw()和close()方法
 print("创建资源管理生成器：")
@@ -198,6 +206,7 @@ print()
 print("## 🧪 魔法挑战：高级魔法应用\n")
 
 print("### 魔法实践4：魔法数据管道\n")
+
 
 # 模拟魔法数据处理管道
 def data_source():
@@ -231,6 +240,7 @@ def data_processor(source_gen):
         print("🔄 数据处理器已停止")
         raise
 
+
 # 测试魔法数据管道
 print("创建魔法数据管道：")
 source = data_source()
@@ -262,6 +272,7 @@ print("### 魔法实践5：简单的协程实现\n")
 # 使用生成器实现简单的协程
 print("使用生成器实现简单的协程通信：")
 
+
 def coroutine_a(coroutine_b):
     """协程A"""
     print("👨‍💻 协程A已启动")
@@ -269,12 +280,12 @@ def coroutine_a(coroutine_b):
     print(f"👨‍💻 协程A发送: {message}")
     response = coroutine_b.send(message)
     print(f"👨‍💻 协程A收到: {response}")
-    
+
     message = "我们来交换魔法知识吧！"
     print(f"👨‍💻 协程A发送: {message}")
     response = coroutine_b.send(message)
     print(f"👨‍💻 协程A收到: {response}")
-    
+
     coroutine_b.close()
 
 
@@ -290,8 +301,9 @@ def coroutine_b():
             response = "好主意！我精通元素魔法！"
         else:
             response = "抱歉，我不太明白你的意思。"
-        
+
         message = yield response
+
 
 # 测试协程通信
 print("创建协程B：")
@@ -313,11 +325,14 @@ print("5. **协程基础**：生成器的高级方法是Python中协程实现的
 
 # 关闭魔法学院数据流动系
 print("# 正在关闭魔法学院数据流动系...")
+
+
 def magic_ender():
     for i in range(10):
         time.sleep(0.1)
         sys.stdout.write(f"\r✨ 魔法卸载中 {'▓' * i}{'░' * (10 - i)} {i*10}% ")
         sys.stdout.flush()
     print("\n✅ 魔法学院数据流动系已关闭！")
+
 
 magic_ender()

@@ -6,33 +6,44 @@ Python魔法学院 - 异常处理进阶示例代码
 """
 
 # ========== 数据库操作异常处理案例 ==========
-print("\n" + "="*50 + " 数据库操作异常处理案例 " + "="*50)
+print("\n" + "=" * 50 + " 数据库操作异常处理案例 " + "=" * 50)
 
-import sqlite3
 import time
 from contextlib import contextmanager
 from typing import List, Dict, Any, Optional
+import sqlite3
+
 
 # 数据库异常类
 class DatabaseError(Exception):
     """数据库基础异常"""
+
     pass
+
 
 class ConnectionError(DatabaseError):
     """数据库连接异常"""
+
     pass
+
 
 class TransactionError(DatabaseError):
     """事务处理异常"""
+
     pass
+
 
 class IntegrityError(DatabaseError):
     """数据完整性异常"""
+
     pass
+
 
 class TimeoutError(DatabaseError):
     """数据库操作超时异常"""
+
     pass
+
 
 # 数据库连接管理器
 class DatabaseConnection:
@@ -100,6 +111,7 @@ class DatabaseConnection:
         if self.transaction_level == 0:
             self.connection.rollback()
 
+
 # 数据访问对象
 class UserDAO:
     def __init__(self, db_connection):
@@ -107,20 +119,22 @@ class UserDAO:
 
     def create_table(self):
         """创建用户表"""
-        self.db.execute("""
+        self.db.execute(
+            """
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 username TEXT UNIQUE NOT NULL,
                 email TEXT UNIQUE NOT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
-        """)
+        """
+        )
 
     def insert_user(self, username: str, email: str) -> int:
         """插入新用户"""
         cursor = self.db.execute(
             "INSERT INTO users (username, email) VALUES (?, ?)",
-            (username, email)
+            (username, email),
         )
         return cursor.lastrowid
 
@@ -128,7 +142,7 @@ class UserDAO:
         """根据ID获取用户"""
         cursor = self.db.execute(
             "SELECT id, username, email, created_at FROM users WHERE id = ?",
-            (user_id,)
+            (user_id,),
         )
         row = cursor.fetchone()
         if row:
@@ -136,7 +150,7 @@ class UserDAO:
                 "id": row[0],
                 "username": row[1],
                 "email": row[2],
-                "created_at": row[3]
+                "created_at": row[3],
             }
         return None
 
@@ -145,14 +159,19 @@ class UserDAO:
         cursor = self.db.execute(
             "SELECT id, username, email, created_at FROM users ORDER BY id"
         )
-        return [{
-            "id": row[0],
-            "username": row[1],
-            "email": row[2],
-            "created_at": row[3]
-        } for row in cursor.fetchall()]
+        return [
+            {
+                "id": row[0],
+                "username": row[1],
+                "email": row[2],
+                "created_at": row[3],
+            }
+            for row in cursor.fetchall()
+        ]
 
-    def update_user(self, user_id: int, username: str = None, email: str = None) -> bool:
+    def update_user(
+        self, user_id: int, username: str = None, email: str = None
+    ) -> bool:
         """更新用户信息"""
         updates = []
         params = []
@@ -171,7 +190,7 @@ class UserDAO:
         params.append(user_id)
         self.db.execute(
             f"UPDATE users SET {', '.join(updates)} WHERE id = ?",
-            tuple(params)
+            tuple(params),
         )
         return True
 
@@ -179,6 +198,7 @@ class UserDAO:
         """删除用户"""
         cursor = self.db.execute("DELETE FROM users WHERE id = ?", (user_id,))
         return cursor.rowcount > 0
+
 
 # 业务服务层
 class UserService:
@@ -241,7 +261,9 @@ class UserService:
         except Exception as e:
             raise DatabaseError(f"获取用户信息失败: {e}") from e
 
-    def update_user(self, user_id: int, username: str = None, email: str = None) -> bool:
+    def update_user(
+        self, user_id: int, username: str = None, email: str = None
+    ) -> bool:
         """更新用户信息"""
         if username:
             self._validate_user_data(username, "test@example.com")
@@ -298,6 +320,7 @@ class UserService:
 
         except Exception as e:
             raise DatabaseError(f"获取用户列表失败: {e}") from e
+
 
 # 测试函数
 def test_database_operations():
@@ -370,10 +393,11 @@ def test_database_operations():
     except Exception as e:
         print(f"❌ 获取不存在的用户失败: {e}")
 
+
 if __name__ == "__main__":
     test_database_operations()
 
-print("\n" + "="*30 + " 数据库异常处理最佳实践 " + "="*30)
+print("\n" + "=" * 30 + " 数据库异常处理最佳实践 " + "=" * 30)
 print("1. 使用上下文管理器确保连接正确关闭")
 print("2. 区分不同类型的数据库异常")
 print("3. 实现适当的事务管理和回滚")

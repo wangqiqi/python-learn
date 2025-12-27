@@ -13,8 +13,9 @@
 - 练习时注意处理StopIteration异常
 - 理解可迭代对象与迭代器的区别
 """
-import time
 import sys
+import time
+
 
 # 魔法加载动画
 def magic_loader(title):
@@ -26,18 +27,25 @@ def magic_loader(title):
         sys.stdout.flush()
     print("\n✅ 魔法加载完成！\n")
 
+
 # 欢迎来到魔法学院数据流动系
 print("# 🧙‍♂️ 欢迎来到Python魔法学院数据流动系\n")
-print("在这个神奇的魔法系中，我们将学习如何掌握Python中的数据流动魔法——迭代器和生成器！\n")
+print(
+    "在这个神奇的魔法系中，我们将学习如何掌握Python中的数据流动魔法——迭代器和生成器！\n"
+)
 
 # 加载基础魔法
 magic_loader("基础迭代器魔法")
 
 print("# ✨ 基础魔法：迭代器入门\n")
 print("## 📜 什么是迭代器魔法？\n")
-print("迭代器是一种特殊的魔法，它可以让我们逐个获取容器中的魔法元素，而不需要提前知道容器的大小。")
+print(
+    "迭代器是一种特殊的魔法，它可以让我们逐个获取容器中的魔法元素，而不需要提前知道容器的大小。"
+)
 print("在Python世界中，迭代器遵循一个简单的魔法协议：")
-print("1. 必须实现`__iter__()`方法，返回迭代器自身\n2. 必须实现`__next__()`方法，返回下一个元素，如果没有更多元素则抛出`StopIteration`异常\n")
+print(
+    "1. 必须实现`__iter__()`方法，返回迭代器自身\n2. 必须实现`__next__()`方法，返回下一个元素，如果没有更多元素则抛出`StopIteration`异常\n"
+)
 
 print("## 🧪 基础魔法实践：内置迭代器\n")
 print("Python中的许多内置数据结构都支持迭代器魔法：")
@@ -62,11 +70,7 @@ print()
 
 # 字典迭代器示例
 print("### 字典迭代魔法\n")
-spell_book = {
-    "初级": "火焰球",
-    "中级": "火球术", 
-    "高级": "流星火雨"
-}
+spell_book = {"初级": "火焰球", "中级": "火球术", "高级": "流星火雨"}
 print("遍历魔法等级：")
 for level in spell_book:
     print(f"🏆 等级：{level}")
@@ -84,7 +88,9 @@ print()
 
 # iter()和next()函数
 print("## 📚 高级魔法知识：iter()和next()函数\n")
-print("你可以使用`iter()`函数从可迭代对象中获取迭代器，然后使用`next()`函数逐个获取元素：")
+print(
+    "你可以使用`iter()`函数从可迭代对象中获取迭代器，然后使用`next()`函数逐个获取元素："
+)
 
 # iter()和next()示例
 numbers = [1, 2, 3, 4, 5]
@@ -107,7 +113,10 @@ print()
 
 # for循环的工作原理
 print("## 🧠 魔法原理：for循环的工作机制\n")
-print("Python中的for循环实际上是通过迭代器魔法实现的。让我们来模拟一下for循环的内部工作原理：")
+print(
+    "Python中的for循环实际上是通过迭代器魔法实现的。让我们来模拟一下for循环的内部工作原理："
+)
+
 
 # 模拟for循环的工作原理
 def magic_for(iterable):
@@ -120,6 +129,7 @@ def magic_for(iterable):
         except StopIteration:
             break
 
+
 # 测试模拟的for循环
 print("模拟for循环处理魔法列表：")
 magic_for(["火", "水", "风", "土"])
@@ -127,19 +137,26 @@ print()
 
 # 魔法师的总结
 print("# 📝 魔法师的学习笔记\n")
-print("1. **迭代器魔法的核心**：迭代器是一个实现了`__iter__()`和`__next__()`方法的对象")
-print("2. **可迭代对象**：支持通过`iter()`函数获取迭代器的对象，如列表、字符串、字典等")
+print(
+    "1. **迭代器魔法的核心**：迭代器是一个实现了`__iter__()`和`__next__()`方法的对象"
+)
+print(
+    "2. **可迭代对象**：支持通过`iter()`函数获取迭代器的对象，如列表、字符串、字典等"
+)
 print("3. **for循环的秘密**：for循环本质上是在使用迭代器逐个获取元素")
 print("4. **迭代终止**：当没有更多元素时，迭代器会抛出`StopIteration`异常")
 print("5. **内存效率**：迭代器一次只生成一个元素，非常节省记忆水晶能量\n")
 
 # 关闭魔法学院数据流动系
 print("# 正在关闭魔法学院数据流动系...")
+
+
 def magic_ender():
     for i in range(10):
         time.sleep(0.1)
         sys.stdout.write(f"\r✨ 魔法卸载中 {'▓' * i}{'░' * (10 - i)} {i*10}% ")
         sys.stdout.flush()
     print("\n✅ 魔法学院数据流动系已关闭！")
+
 
 magic_ender()

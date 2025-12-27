@@ -16,12 +16,13 @@
 # 导入必要的魔法卷轴
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     """展示神秘的魔法开场动画"""
     magic_sparks = ["✨", "🌟", "💫", "⚡"]
     for spark in magic_sparks * 2:
-        print(spark, end=' ', flush=True)
+        print(spark, end=" ", flush=True)
         time.sleep(0.2)
     print()
     time.sleep(0.5)
@@ -30,15 +31,18 @@ def show_magic_intro():
     print("它们就像魔法世界的基石，帮助我们构建各种奇妙的程序法术！\n")
     time.sleep(1)
 
+
 # 添加一些动画效果的魔法咒语
 def print_with_delay(text, delay=0.3):
     """打印文本并添加一点延迟，增加阅读体验"""
     print(text)
     time.sleep(delay)
 
+
 def show_title(title):
     """显示带有装饰的标题"""
     print_with_delay(f"\n{'='*5} {title} {'='*5}")
+
 
 # 启动魔法展示
 show_magic_intro()
@@ -70,12 +74,12 @@ print_with_delay("浮点数就像可以无限细分的魔法沙子，能表示�
 
 # 3. 字符串（str） - 文字魔法师
 show_title("📝 字符串类型 - 文字魔法师")
-name = '小明'
+name = "小明"
 message = "你好，欢迎学习Python！"
-poem = '''床前明月光，
+poem = """床前明月光，
 疑是地上霜。
 举头望明月，
-低头思故乡。'''
+低头思故乡。"""
 
 print_with_delay(f"✨ 名字: {name}")
 print_with_delay(f"✨ 消息: {message}")
@@ -122,9 +126,9 @@ print_with_delay("布尔值就像判断魔法，帮助程序做出正确的决�
 
 # 5. 列表（list） - 神奇的收纳盒
 show_title("📦 列表类型 - 神奇的收纳盒")
-fruits = ['苹果', '香蕉', '橙子', '葡萄']
+fruits = ["苹果", "香蕉", "橙子", "葡萄"]
 numbers = [1, 2, 3, 4, 5]
-mixed = ['小明', 25, True, 1.75]
+mixed = ["小明", 25, True, 1.75]
 
 print_with_delay(f"✨ 水果列表: {fruits}")
 print_with_delay(f"✨ 第一个水果: {fruits[0]}")
@@ -133,10 +137,10 @@ print_with_delay(f"✨ 最后一个水果: {fruits[-1]}")
 # 列表操作 - 收纳盒的魔法
 print_with_delay(f"✨ 列表长度: {len(fruits)}")
 
-fruits.append('西瓜')  # 添加元素
+fruits.append("西瓜")  # 添加元素
 print_with_delay(f"✨ 添加西瓜后: {fruits}")
 
-fruits.remove('香蕉')  # 删除元素
+fruits.remove("香蕉")  # 删除元素
 print_with_delay(f"✨ 删除香蕉后: {fruits}")
 
 # 尝试更多列表魔法
@@ -152,7 +156,7 @@ print_with_delay("列表就像一个神奇的收纳盒，可以装各种东西�
 # 6. 元组（tuple） - 不可变的魔法盒
 show_title("🔒 元组类型 - 不可变的魔法盒")
 dimensions = (100, 200)
-colors = ('红', '绿', '蓝')
+colors = ("红", "绿", "蓝")
 
 print_with_delay(f"✨ 尺寸元组: {dimensions}")
 print_with_delay(f"✨ 第一个颜色: {colors[0]}")
@@ -160,15 +164,17 @@ print_with_delay(f"✨ 元组类型: {type(dimensions)}")
 
 print_with_delay("⚠️ 注意：元组是不可变的，一旦创建就不能修改里面的内容！")
 print_with_delay("# dimensions[0] = 150  # 这行代码会报错")
-print_with_delay("这让元组非常适合存储那些不应该被改变的重要数据，就像被施了保护魔法一样！")
+print_with_delay(
+    "这让元组非常适合存储那些不应该被改变的重要数据，就像被施了保护魔法一样！"
+)
 
 # 7. 字典（dict） - 神奇的配对魔法
 show_title("🔑 字典类型 - 神奇的配对魔法")
 person = {
-    'name': '小明',
-    'age': 25,
-    'is_student': True,
-    'hobbies': ['阅读', '编程', '旅行']
+    "name": "小明",
+    "age": 25,
+    "is_student": True,
+    "hobbies": ["阅读", "编程", "旅行"],
 }
 
 print_with_delay(f"✨ 个人信息字典: {person}")
@@ -177,10 +183,10 @@ print_with_delay(f"✨ 年龄: {person['age']}")
 print_with_delay(f"✨ 爱好: {person['hobbies']}")
 
 # 字典操作 - 配对的魔法
-person['email'] = 'xiaoming@example.com'  # 添加新的键值对
+person["email"] = "xiaoming@example.com"  # 添加新的键值对
 print_with_delay(f"✨ 添加邮箱后: {person}")
 
-person['age'] = 26  # 修改已有值
+person["age"] = 26  # 修改已有值
 print_with_delay(f"✨ 更新年龄后: {person}")
 
 # 查看更多字典信息
@@ -217,30 +223,40 @@ print_with_delay(f"✨ {a} <= {b} = {a <= b} (10小于等于3吗？)")
 show_title("🦋 类型转换 - 变形魔法")
 # 整数转浮点数
 int_to_float = float(5)
-print_with_delay(f"✨ 变形！整数5 -> 浮点数: {int_to_float}, 类型: {type(int_to_float)}")
+print_with_delay(
+    f"✨ 变形！整数5 -> 浮点数: {int_to_float}, 类型: {type(int_to_float)}"
+)
 
 # 浮点数转整数
 float_to_int = int(3.9)
-print_with_delay(f"✨ 变形！浮点数3.9 -> 整数: {float_to_int}, 类型: {type(float_to_int)} (注意：会截断小数部分)")
+print_with_delay(
+    f"✨ 变形！浮点数3.9 -> 整数: {float_to_int}, 类型: {type(float_to_int)} (注意：会截断小数部分)"
+)
 
 # 整数转字符串
 int_to_str = str(42)
-print_with_delay(f"✨ 变形！整数42 -> 字符串: '{int_to_str}', 类型: {type(int_to_str)}")
+print_with_delay(
+    f"✨ 变形！整数42 -> 字符串: '{int_to_str}', 类型: {type(int_to_str)}"
+)
 
 # 字符串转整数
 str_to_int = int("100")
-print_with_delay(f"✨ 变形！字符串'100' -> 整数: {str_to_int}, 类型: {type(str_to_int)}")
+print_with_delay(
+    f"✨ 变形！字符串'100' -> 整数: {str_to_int}, 类型: {type(str_to_int)}"
+)
 
 # 字符串转浮点数
 str_to_float = float("3.14")
-print_with_delay(f"✨ 变形！字符串'3.14' -> 浮点数: {str_to_float}, 类型: {type(str_to_float)}")
+print_with_delay(
+    f"✨ 变形！字符串'3.14' -> 浮点数: {str_to_float}, 类型: {type(str_to_float)}"
+)
 
 # 11. 列表推导式 - 高级魔法技巧
 show_title("✨ 列表推导式 - 高级魔法技巧")
 print_with_delay("列表推导式是Python中非常强大的魔法技巧，可以快速创建列表！")
 
 # 创建1-10的平方的列表
-squares = [i ** 2 for i in range(1, 11)]
+squares = [i**2 for i in range(1, 11)]
 print_with_delay(f"✨ 1-10的平方: {squares}")
 
 # 创建1-10中偶数的列表
@@ -253,7 +269,9 @@ print_with_delay(f"✨ 自定义魔法列表: {magic_numbers}")
 
 # 互动小测验
 show_title("🎯 互动小测验")
-print_with_delay("你已经学习了Python的7种基本数据类型，现在让我们来测试一下吧！")
+print_with_delay(
+    "你已经学习了Python的7种基本数据类型，现在让我们来测试一下吧！"
+)
 print_with_delay("思考：以下数据分别是什么类型？")
 print_with_delay("1. 'Python' → 字符串")
 print_with_delay("2. 3.14 → 浮点数")
@@ -265,18 +283,20 @@ print_with_delay("7. (1, 2, 3) → 元组")
 
 # 最终挑战：创建一个超级英雄信息卡
 show_title("🏆 最终挑战 - 超级英雄信息卡")
-print_with_delay("现在，让我们使用所学的所有数据类型来创建一个超级英雄信息卡！")
+print_with_delay(
+    "现在，让我们使用所学的所有数据类型来创建一个超级英雄信息卡！"
+)
 
 superhero = {
-    'name': 'Python侠',
-    'secret_identity': 'Guido',
-    'age': 32,  # 1991年诞生，到2023年的年龄
-    'powers': ['代码编写', '数据分析', '自动化', '人工智能'],
-    'weaknesses': ['速度较慢', '内存占用'],
-    'is_active': True,
-    'height': 1.85,
-    'arch_enemies': ('Bug怪', 'Error龙'),
-    'catchphrase': "代码是最强的超能力！"
+    "name": "Python侠",
+    "secret_identity": "Guido",
+    "age": 32,  # 1991年诞生，到2023年的年龄
+    "powers": ["代码编写", "数据分析", "自动化", "人工智能"],
+    "weaknesses": ["速度较慢", "内存占用"],
+    "is_active": True,
+    "height": 1.85,
+    "arch_enemies": ("Bug怪", "Error龙"),
+    "catchphrase": "代码是最强的超能力！",
 }
 
 print_with_delay("✨ 超级英雄信息卡：")
@@ -284,10 +304,10 @@ print_with_delay(f"英雄名称: {superhero['name']}")
 print_with_delay(f"真实身份: {superhero['secret_identity']}")
 print_with_delay(f"年龄: {superhero['age']} 岁")
 print_with_delay("超能力：")
-for power in superhero['powers']:
+for power in superhero["powers"]:
     print_with_delay(f"  - {power}")
 print_with_delay("弱点：")
-for weakness in superhero['weaknesses']:
+for weakness in superhero["weaknesses"]:
     print_with_delay(f"  - {weakness}")
 print_with_delay(f"是否活跃: {superhero['is_active']}")
 print_with_delay(f"身高: {superhero['height']} 米")
@@ -298,5 +318,7 @@ print_with_delay(f"口头禅: {superhero['catchphrase']}")
 print("\n🎉🎉🎉 恭喜你完成了Python数据类型的奇妙之旅！ 🎉🎉🎉")
 print("你已经掌握了Python的7种基本数据类型，以及如何使用它们来创造魔法！")
 print("现在，让我们通过有趣的练习来巩固这些知识吧！")
-print("记住：数据类型是编程的基础，就像魔法世界的元素一样，掌握它们，你就可以创造出各种神奇的程序！")
+print(
+    "记住：数据类型是编程的基础，就像魔法世界的元素一样，掌握它们，你就可以创造出各种神奇的程序！"
+)
 print("继续前进吧，未来的Python魔法师！ 🚀")

@@ -13,15 +13,19 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python异常处理魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天我们将学习更高级的异常处理魔法：\n主动抛出异常和创建你自己的专属魔法异常！\n")
+
+    print(
+        "🧙‍♂️ 今天我们将学习更高级的异常处理魔法：\n主动抛出异常和创建你自己的专属魔法异常！\n"
+    )
+
 
 show_magic_intro()
 
@@ -30,12 +34,15 @@ print("高级魔法师还可以主动抛出异常，就像主动释放魔法能�
 
 # 示例7：主动抛出异常
 print("📜 正在学习'主动防护'魔法...")
+
+
 def magical_divide(a, b):
     """一个带有魔法防护的除法函数"""
     if b == 0:
         # 主动抛出异常，就像释放一个防护魔法
         raise ZeroDivisionError("⚠️ 魔法警告：除数不能为零！这会导致魔法爆炸！")
     return a / b
+
 
 try:
     # 尝试用魔法除法函数
@@ -44,38 +51,58 @@ except ZeroDivisionError as e:
     print(f"🛡️ 捕获到主动抛出的魔法异常：{e}")
 
 print("\n===== 🎭 自定义异常魔法 =====")
-print("最强大的魔法师可以创造自己独特的异常类型，就像创造自己的专属魔法一样！\n")
+print(
+    "最强大的魔法师可以创造自己独特的异常类型，就像创造自己的专属魔法一样！\n"
+)
 
 # 示例8：自定义异常
 print("📜 正在创造'专属魔法异常'...")
+
+
 class MagicError(Exception):
     """所有魔法异常的基类"""
+
     pass
+
 
 class DarkMagicError(MagicError):
     """处理黑魔法的异常"""
+
     pass
+
 
 class LightMagicError(MagicError):
     """处理光魔法的异常"""
+
     pass
+
 
 class BalanceError(MagicError):
     """处理魔法平衡的异常"""
+
     def __init__(self, magic_type, message):
         self.magic_type = magic_type
         super().__init__(message)
 
+
 def check_magic_balance(magic_type, power_level):
     """检查魔法的平衡状态"""
     if magic_type == "dark" and power_level > 100:
-        raise DarkMagicError(f"🌑 黑魔法过于强大！当前魔力值：{power_level}，超过了安全限制！")
+        raise DarkMagicError(
+            f"🌑 黑魔法过于强大！当前魔力值：{power_level}，超过了安全限制！"
+        )
     elif magic_type == "light" and power_level < 50:
-        raise LightMagicError(f"☀️ 光魔法过于微弱！当前魔力值：{power_level}，需要补充能量！")
+        raise LightMagicError(
+            f"☀️ 光魔法过于微弱！当前魔力值：{power_level}，需要补充能量！"
+        )
     elif abs(power_level - 75) > 30:
-        raise BalanceError(magic_type, f"⚖️ 魔法能量失衡！当前魔力值：{power_level}，请保持在45-105之间。")
+        raise BalanceError(
+            magic_type,
+            f"⚖️ 魔法能量失衡！当前魔力值：{power_level}，请保持在45-105之间。",
+        )
     else:
         print(f"✨ 魔法平衡良好！{magic_type}魔法，魔力值：{power_level}")
+
 
 try:
     print("\n🧪 测试黑魔法：")

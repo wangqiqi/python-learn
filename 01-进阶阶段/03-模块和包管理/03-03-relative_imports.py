@@ -6,12 +6,13 @@ Python魔法学院 - 模块和包管理示例代码
 """
 
 # ========== 相对导入与绝对导入 ==========
-print("\n" + "="*50 + " 相对导入与绝对导入 " + "="*50)
+print("\n" + "=" * 50 + " 相对导入与绝对导入 " + "=" * 50)
 
 # 1. 理解导入的类型
 print("1. Python中的导入类型:")
 
-print("""
+print(
+    """
 Python支持两种主要的导入方式：
 
 1. 绝对导入（Absolute Imports）
@@ -24,12 +25,14 @@ Python支持两种主要的导入方式：
    - 使用点号表示相对位置
    - 只能在包内部使用
    - 示例：from .helpers import function_name
-""")
+"""
+)
 
 # 2. 创建示例包结构来演示导入
 import os
 import sys
 import tempfile
+
 
 def create_example_package():
     """创建示例包结构"""
@@ -42,7 +45,8 @@ def create_example_package():
 
     # 创建主包的__init__.py
     with open(os.path.join(package_dir, "__init__.py"), "w") as f:
-        f.write("""
+        f.write(
+            """
 from . import main_module
 from .subpackage import sub_module
 
@@ -50,11 +54,13 @@ __version__ = "1.0.0"
 
 def package_function():
     return "这是主包的函数"
-""")
+"""
+        )
 
     # 创建主模块
     with open(os.path.join(package_dir, "main_module.py"), "w") as f:
-        f.write("""
+        f.write(
+            """
 def main_function():
     return "这是主模块的函数"
 
@@ -64,20 +70,28 @@ class MainClass:
 
     def get_name(self):
         return self.name
-""")
+"""
+        )
 
     # 创建子包的__init__.py
-    with open(os.path.join(package_dir, "subpackage", "__init__.py"), "w") as f:
-        f.write("""
+    with open(
+        os.path.join(package_dir, "subpackage", "__init__.py"), "w"
+    ) as f:
+        f.write(
+            """
 from . import sub_module
 
 def subpackage_function():
     return "这是子包的函数"
-""")
+"""
+        )
 
     # 创建子模块
-    with open(os.path.join(package_dir, "subpackage", "sub_module.py"), "w") as f:
-        f.write("""
+    with open(
+        os.path.join(package_dir, "subpackage", "sub_module.py"), "w"
+    ) as f:
+        f.write(
+            """
 def sub_function():
     return "这是子模块的函数"
 
@@ -93,11 +107,15 @@ from . import helper_module
 
 def use_helper():
     return helper_module.helper_function()
-""")
+"""
+        )
 
     # 创建辅助模块
-    with open(os.path.join(package_dir, "subpackage", "helper_module.py"), "w") as f:
-        f.write("""
+    with open(
+        os.path.join(package_dir, "subpackage", "helper_module.py"), "w"
+    ) as f:
+        f.write(
+            """
 def helper_function():
     return "这是辅助模块的函数"
 
@@ -116,9 +134,11 @@ def demonstrate_imports():
         "main_function": main_function(),
         "sub_module": sub_module.sub_function()
     }
-""")
+"""
+        )
 
     return temp_dir, package_dir
+
 
 # 创建示例包
 temp_dir, package_dir = create_example_package()
@@ -134,15 +154,18 @@ print("\n3. 绝对导入示例:")
 try:
     # 绝对导入整个包
     import mypackage
+
     print(f"包版本: {mypackage.__version__}")
     print(f"包函数: {mypackage.package_function()}")
 
     # 绝对导入特定模块
     import mypackage.main_module as main_mod
+
     print(f"主模块函数: {main_mod.main_function()}")
 
     # 绝对导入子模块
     import mypackage.subpackage.sub_module as sub_mod
+
     print(f"子模块函数: {sub_mod.sub_function()}")
 
 except ImportError as e:
@@ -157,12 +180,15 @@ try:
     import sys
 
     # 运行子模块中的演示函数
-    helper_module_path = os.path.join(package_dir, "subpackage", "helper_module.py")
+    helper_module_path = os.path.join(
+        package_dir, "subpackage", "helper_module.py"
+    )
 
     # 创建一个测试脚本
     test_script = os.path.join(temp_dir, "test_relative_imports.py")
     with open(test_script, "w") as f:
-        f.write(f"""
+        f.write(
+            f"""
 import sys
 sys.path.insert(0, r'{temp_dir}')
 
@@ -173,10 +199,13 @@ print("相对导入演示:")
 result = demonstrate_imports()
 for key, value in result.items():
     print(f"  {key}: {value}")
-""")
+"""
+        )
 
     # 执行测试脚本
-    result = subprocess.run([sys.executable, test_script], capture_output=True, text=True)
+    result = subprocess.run(
+        [sys.executable, test_script], capture_output=True, text=True
+    )
     if result.returncode == 0:
         print("相对导入测试结果:")
         print(result.stdout.strip())
@@ -272,13 +301,14 @@ print(best_practices)
 
 # 清理临时文件
 import shutil
+
 try:
     shutil.rmtree(temp_dir)
     print(f"\n已清理临时目录: {temp_dir}")
 except Exception as e:
     print(f"清理失败: {e}")
 
-print("\n" + "="*30 + " 导入管理总结 " + "="*30)
+print("\n" + "=" * 30 + " 导入管理总结 " + "=" * 30)
 print("1. 理解绝对导入和相对导入的区别")
 print("2. 在包内部优先使用相对导入")
 print("3. 在主脚本中使用绝对导入")

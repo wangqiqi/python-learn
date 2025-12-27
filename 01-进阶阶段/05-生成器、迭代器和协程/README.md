@@ -9,6 +9,8 @@
 | 05-01-iterators_generators.py | 迭代器和生成器 | 迭代器协议、生成器函数、生成器表达式 |
 | 05-02-advanced_generators.py | 高级生成器特性 | send/throw/close方法、委托生成器、管道模式 |
 | 05-03-coroutines_basics.py | 协程基础 | 协程概念、状态管理、异常处理、协程协作 |
+| 05-04-async_basics.py | 异步编程初步 | 同步vs异步、asyncio基础、并发任务管理 |
+| 05-05-async_await_syntax.py | async/await语法详解 | async/await语法、协程执行、错误处理、实际应用 |
 
 ## 📝 使用指南
 

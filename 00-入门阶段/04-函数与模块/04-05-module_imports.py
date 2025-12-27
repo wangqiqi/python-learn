@@ -10,7 +10,9 @@
 - 练习时注意模块名称的正确性
 - 可尝试导入标准库中的不同模块
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -20,11 +22,14 @@ def show_magic_intro():
         time.sleep(0.5)
         print("... 正在打开魔法书库 ...")
 
+
 show_magic_intro()
 
 time.sleep(0.8)
 print("\n===== 📚 魔法书库探秘 =====")
-print("在Python魔法学院里，模块就像是一本本魔法书，里面装满了各种有用的魔法咒语！")
+print(
+    "在Python魔法学院里，模块就像是一本本魔法书，里面装满了各种有用的魔法咒语！"
+)
 print("今天，我们学习如何打开这些魔法书并使用里面的咒语！")
 
 # 示例1：导入整个魔法书（模块）

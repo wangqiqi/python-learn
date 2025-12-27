@@ -6,9 +6,10 @@ Python魔法学院 - 面向对象编程高级特性综合应用
 """
 
 # ========== 综合示例: 支付系统 ==========
-print("\n" + "="*50 + " 综合示例: 面向对象支付系统 " + "="*50)
+print("\n" + "=" * 50 + " 综合示例: 面向对象支付系统 " + "=" * 50)
 
 from abc import ABC, abstractmethod
+
 
 # 抽象基类
 class PaymentMethod(ABC):
@@ -29,6 +30,7 @@ class PaymentMethod(ABC):
 
     def _increment_transaction(self):
         self._transaction_count += 1
+
 
 # 具体支付方式 - 信用卡支付
 class CreditCardPayment(PaymentMethod):
@@ -55,6 +57,7 @@ class CreditCardPayment(PaymentMethod):
     def _mask_card_number(self):
         # 私有方法，隐藏卡号的中间部分
         return f"****-****-****-{self._card_number[-4:]}"
+
 
 # 具体支付方式 - 支付宝支付
 class AlipayPayment(PaymentMethod):
@@ -93,6 +96,7 @@ class AlipayPayment(PaymentMethod):
         self._balance += amount
         return f"成功充值 ¥{amount:.2f}, 当前余额: ¥{self._balance:.2f}"
 
+
 # 订单类 - 使用多态和继承
 class Order:
     # 类属性
@@ -110,7 +114,7 @@ class Order:
 
     # 计算订单总金额
     def calculate_total(self):
-        return sum(item['price'] * item['quantity'] for item in self.items)
+        return sum(item["price"] * item["quantity"] for item in self.items)
 
     # 设置支付方式
     def set_payment_method(self, payment_method):
@@ -136,17 +140,22 @@ class Order:
     def get_summary(self):
         total = self.calculate_total()
         return {
-            'order_id': self.order_id,
-            'customer': self.customer_name,
-            'total_amount': total,
-            'status': self.status,
-            'payment_method': self.payment_method.__class__.__name__ if self.payment_method else None,
-            'items_count': len(self.items),
-            'creation_time': self._creation_time
+            "order_id": self.order_id,
+            "customer": self.customer_name,
+            "total_amount": total,
+            "status": self.status,
+            "payment_method": (
+                self.payment_method.__class__.__name__
+                if self.payment_method
+                else None
+            ),
+            "items_count": len(self.items),
+            "creation_time": self._creation_time,
         }
 
     def _get_current_time(self):
         from datetime import datetime
+
         return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     # 字符串表示
@@ -155,6 +164,7 @@ class Order:
 
     def __repr__(self):
         return f"Order(id={self.order_id}, customer='{self.customer_name}', status='{self.status}')"
+
 
 # 订单管理器 - 单例模式示例
 class OrderManager:
@@ -180,12 +190,17 @@ class OrderManager:
         return [order for order in self.orders if order.status == status]
 
     def get_total_revenue(self):
-        return sum(order.calculate_total() for order in self.orders if order.status == "已支付")
+        return sum(
+            order.calculate_total()
+            for order in self.orders
+            if order.status == "已支付"
+        )
+
 
 # 主程序演示
 if __name__ == "__main__":
     print("🧙‍♂️ Python魔法学院 - 面向对象支付系统演示 ✨")
-    print("="*60)
+    print("=" * 60)
 
     # 创建订单管理器（单例）
     order_manager = OrderManager()
@@ -195,14 +210,14 @@ if __name__ == "__main__":
     order_items = [
         {"name": "Python编程魔法书", "price": 99.00, "quantity": 1},
         {"name": "魔法键盘", "price": 299.00, "quantity": 1},
-        {"name": "魔法鼠标垫", "price": 29.00, "quantity": 2}
+        {"name": "魔法鼠标垫", "price": 29.00, "quantity": 2},
     ]
     order1 = Order(order_items, "魔法学徒小明")
     order_manager.add_order(order1)
 
     order2_items = [
         {"name": "魔法耳机", "price": 199.00, "quantity": 1},
-        {"name": "魔法显示器", "price": 1299.00, "quantity": 1}
+        {"name": "魔法显示器", "price": 1299.00, "quantity": 1},
     ]
     order2 = Order(order2_items, "高级魔法师小红")
     order_manager.add_order(order2)
@@ -241,7 +256,9 @@ if __name__ == "__main__":
     print("\n4. 订单摘要:")
     for order in [order1, order2]:
         summary = order.get_summary()
-        print(f"订单 #{summary['order_id']}: {summary['customer']} - ¥{summary['total_amount']:.2f} ({summary['status']})")
+        print(
+            f"订单 #{summary['order_id']}: {summary['customer']} - ¥{summary['total_amount']:.2f} ({summary['status']})"
+        )
 
     # 显示统计信息
     print("\n5. 系统统计:")
@@ -251,7 +268,7 @@ if __name__ == "__main__":
     print(f"信用卡交易次数: {credit_card.get_transaction_count()}")
     print(f"支付宝交易次数: {alipay.get_transaction_count()}")
 
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print("🎉 演示完成！这个示例展示了面向对象编程的高级特性：")
     print("   • 抽象基类和多态")
     print("   • 封装（私有属性和方法）")
@@ -259,4 +276,4 @@ if __name__ == "__main__":
     print("   • 属性装饰器")
     print("   • 单例模式")
     print("   • 异常处理")
-    print("="*60)
+    print("=" * 60)

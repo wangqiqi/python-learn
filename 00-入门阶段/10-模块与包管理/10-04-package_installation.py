@@ -14,24 +14,30 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到霍格沃茨魔法学院的魔法商店！\n")
-    print("🧙‍♂️ 今天我们将学习如何在Python世界中购买（安装）和管理魔法道具（包）！\n")
-    
+    print(
+        "🧙‍♂️ 今天我们将学习如何在Python世界中购买（安装）和管理魔法道具（包）！\n"
+    )
+
     # 炫酷的加载动画
     for i in range(3):
-        print("🌟 " * (i+1) + "正在注入魔力" + "..." * (i+1))
+        print("🌟 " * (i + 1) + "正在注入魔力" + "..." * (i + 1))
         time.sleep(0.5)
-    
+
     print("\n✨ 魔法商店已开业！让我们开始学习包的安装与管理吧！\n")
 
+
 show_magic_intro()
+
 
 # 添加延迟的打印函数
 def print_with_delay(text, delay=0.5):
     print(text)
     time.sleep(delay)
+
 
 print_with_delay("\n🔮 Python魔法商店：包的安装与管理\n")
 
@@ -39,7 +45,9 @@ print_with_delay("\n🔮 Python魔法商店：包的安装与管理\n")
 # 📜 Python魔法商店：pip工具
 # =======================================================
 print_with_delay("\n📜 Python魔法商店：pip工具")
-print_with_delay("pip是Python的包管理器，就像魔法世界的商店店员，帮助我们获取各种魔法道具！\n")
+print_with_delay(
+    "pip是Python的包管理器，就像魔法世界的商店店员，帮助我们获取各种魔法道具！\n"
+)
 
 # =======================================================
 # 📜 基本的pip魔法咒语
@@ -69,7 +77,9 @@ print_with_delay("  pip uninstall package_name\n")
 # 📜 魔法道具清单：requirements.txt
 # =======================================================
 print_with_delay("\n📜 魔法道具清单：requirements.txt")
-print_with_delay("在魔法项目中，我们可以创建一个requirements.txt文件来记录所有需要的魔法道具！\n")
+print_with_delay(
+    "在魔法项目中，我们可以创建一个requirements.txt文件来记录所有需要的魔法道具！\n"
+)
 
 # 展示requirements.txt示例
 print_with_delay("requirements.txt 示例：")
@@ -85,7 +95,9 @@ print_with_delay("  pip install -r requirements.txt\n")
 # 📜 魔法环境隔离：虚拟环境
 # =======================================================
 print_with_delay("\n📜 魔法环境隔离：虚拟环境")
-print_with_delay("虚拟环境就像不同的魔法空间，让我们可以在不同项目中使用不同版本的魔法道具！\n")
+print_with_delay(
+    "虚拟环境就像不同的魔法空间，让我们可以在不同项目中使用不同版本的魔法道具！\n"
+)
 
 # 展示虚拟环境的创建和使用
 print_with_delay("创建虚拟魔法空间：")
@@ -105,7 +117,9 @@ print_with_delay("  deactivate\n")
 # =======================================================
 print_with_delay("\n🧠 魔法小贴士：pip的高级用法")
 print_with_delay("\n从指定源安装魔法道具（国内镜像源）：")
-print_with_delay("  pip install package_name -i https://pypi.tuna.tsinghua.edu.cn/simple\n")
+print_with_delay(
+    "  pip install package_name -i https://pypi.tuna.tsinghua.edu.cn/simple\n"
+)
 
 print_with_delay("导出当前环境的魔法道具清单：")
 print_with_delay("  pip freeze > requirements.txt\n")
@@ -115,4 +129,6 @@ print_with_delay("  pip search package_name\n")
 
 print_with_delay("\n🎉 恭喜你掌握了魔法商店（pip）的使用方法！\n")
 
-print_with_delay("🧙‍♂️ 记住：合理使用pip和虚拟环境可以让你的Python魔法项目更加稳定和可维护！")
+print_with_delay(
+    "🧙‍♂️ 记住：合理使用pip和虚拟环境可以让你的Python魔法项目更加稳定和可维护！"
+)

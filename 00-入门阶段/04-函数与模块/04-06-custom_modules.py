@@ -10,7 +10,9 @@
 - 练习时注意文件名和模块名的对应关系
 - 可尝试创建包含多个函数的复杂模块
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -19,6 +21,7 @@ def show_magic_intro():
     for i in range(3):
         time.sleep(0.5)
         print("... 正在准备魔法书制作材料 ...")
+
 
 show_magic_intro()
 
@@ -136,7 +139,9 @@ print("\n🧪 步骤7：魔法书架（包）的概念")
 print("📚 当我们有很多魔法书时，可以把它们整理到魔法书架（包）中！")
 
 # 解释包的概念
-print("\n在Python中，包是一个包含多个模块的目录，并且必须包含一个名为 __init__.py 的文件：")
+print(
+    "\n在Python中，包是一个包含多个模块的目录，并且必须包含一个名为 __init__.py 的文件："
+)
 print("📁 magic_spells/             # 魔法书架（包）")
 print("  ├── __init__.py           # 标识这是一个包的特殊文件")
 print("  ├── elemental_spells.py   # 元素魔法书")

@@ -13,17 +13,22 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python文件操作魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天我们将学习文件的不同打开模式和指针控制，\n这是掌握高级文件魔法的基础！\n")
+
+    print(
+        "🧙‍♂️ 今天我们将学习文件的不同打开模式和指针控制，\n这是掌握高级文件魔法的基础！\n"
+    )
+
 
 show_magic_intro()
+
 
 # 炫酷的加载动画
 def loading_spell(message):
@@ -34,6 +39,7 @@ def loading_spell(message):
         print(".", end="", flush=True)
     time.sleep(0.5)
     print(" ✨")
+
 
 # 4. 魔法书的不同打开方式
 loading_spell("探索魔法书的不同打开方式")
@@ -53,16 +59,16 @@ with open("magic_spellbook.txt", "r+", encoding="utf-8") as spellbook:
     # 先读取前5个字符
     first_five_chars = spellbook.read(5)
     print(f"4.2 读取的前5个字符: {first_five_chars}")
-    
+
     # 移动魔法书翻页指针到开头
     spellbook.seek(0)
-    
+
     # 写入新内容
     spellbook.write("【高级魔法】")
-    
+
     # 移动到魔法书末尾
     spellbook.seek(0, 2)
-    
+
     # 再追加一行
     spellbook.write("这是使用读写魔法追加的高级咒语。\n")
 
@@ -77,17 +83,17 @@ print("\n===== 5. 魔法书翻页指针操作 📐 ======")
 with open("magic_spellbook.txt", "r", encoding="utf-8") as spellbook:
     # 获取当前魔法书翻页指针位置
     print(f"初始翻页指针位置: {spellbook.tell()}")
-    
+
     # 读取10个字符
     spellbook.read(10)
-    
+
     # 获取当前魔法书翻页指针位置
     print(f"读取10个字符后，翻页指针位置: {spellbook.tell()}")
-    
+
     # 移动魔法书翻页指针到开头
     spellbook.seek(0)
     print(f"移动到魔法书开头后，翻页指针位置: {spellbook.tell()}")
-    
+
     # 移动到魔法书末尾
     spellbook.seek(0, 2)
     print(f"移动到魔法书末尾后，翻页指针位置: {spellbook.tell()}")

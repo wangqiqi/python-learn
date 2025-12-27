@@ -11,7 +11,9 @@
 - 练习时注意字符串转数字可能失败的情况
 - 可尝试将不同类型的数据组合进行转换
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -25,17 +27,20 @@ def show_magic_intro():
     print("\n" + "*" * 40)
     time.sleep(0.5)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
 
+
 def show_title(title):
     """显示带装饰的标题"""
     print("\n" + "*" * 50)
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
+
 
 # 启动魔法开场动画
 show_magic_intro()
@@ -52,10 +57,14 @@ print_with_delay(f"原始整数: {num_int}, 类型: {type(num_int)}")
 print_with_delay(f"原始浮点数: {num_float}, 类型: {type(num_float)}")
 
 # 整数转浮点数
-print_with_delay(f"整数变浮点数: {float(num_int)}, 类型: {type(float(num_int))}")
+print_with_delay(
+    f"整数变浮点数: {float(num_int)}, 类型: {type(float(num_int))}"
+)
 
 # 浮点数转整数（会丢失小数部分）
-print_with_delay(f"浮点数变整数: {int(num_float)}, 类型: {type(int(num_float))}")
+print_with_delay(
+    f"浮点数变整数: {int(num_float)}, 类型: {type(int(num_float))}"
+)
 
 # 数字和字符串之间的转换
 show_title("📝 数字和字符串的变形魔法")

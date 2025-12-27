@@ -19,10 +19,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -30,12 +32,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -45,8 +49,11 @@ def show_magic_intro():
     time.sleep(0.5)
     animate_text("在这里，你将学习如何用一行代码创造魔法般的效果！", 0.05)
     time.sleep(0.5)
-    animate_text("列表推导式是Python的优雅魔法，让你的代码更简洁、更高效！", 0.05)
+    animate_text(
+        "列表推导式是Python的优雅魔法，让你的代码更简洁、更高效！", 0.05
+    )
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()
@@ -139,16 +146,14 @@ for color in colors:
 print_with_delay(f"  结果：{combinations_traditional}")
 
 print_with_delay("\n列表推导式方法：")
-combinations_comprehension = [f"{color}{size}" for color in colors for size in sizes]
+combinations_comprehension = [
+    f"{color}{size}" for color in colors for size in sizes
+]
 print_with_delay(f"  结果：{combinations_comprehension}")
 
 # 示例6：处理二维列表
 print_with_delay("\n示例6：处理二维列表")
-matrix = [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9]
-]
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 
 print_with_delay("传统方法：将二维列表展平为一维列表")
 flattened_traditional = []
@@ -220,7 +225,7 @@ celsius_temps = [0, 10, 20, 30, 40, 50]
 
 print_with_delay(f"摄氏度：{celsius_temps}")
 print_with_delay("转换为华氏度：")
-fahrenheit_temps = [(temp * 9/5) + 32 for temp in celsius_temps]
+fahrenheit_temps = [(temp * 9 / 5) + 32 for temp in celsius_temps]
 print_with_delay(f"  结果：{fahrenheit_temps}")
 
 # 示例11：文本处理
@@ -235,7 +240,9 @@ print_with_delay(f"  结果：{words}")
 
 # 列表推导式的优缺点
 show_title("⚖️ 列表推导式的优缺点")
-print_with_delay("列表推导式是Python的一个强大特性，了解它的优缺点有助于我们更好地使用它：")
+print_with_delay(
+    "列表推导式是Python的一个强大特性，了解它的优缺点有助于我们更好地使用它："
+)
 
 print_with_delay("\n优点：")
 print_with_delay("✅ 代码更加简洁易读，可以用一行代码代替多行循环")

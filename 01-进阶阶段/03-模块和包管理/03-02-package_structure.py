@@ -6,7 +6,7 @@ Python魔法学院 - 模块和包管理示例代码
 """
 
 # ========== 包的结构与设计 ==========
-print("\n" + "="*50 + " 包的结构与设计 " + "="*50)
+print("\n" + "=" * 50 + " 包的结构与设计 " + "=" * 50)
 
 # 1. 基本的包结构
 print("1. 创建基本的包结构:")
@@ -24,6 +24,7 @@ print("1. 创建基本的包结构:")
 import os
 import sys
 
+
 def create_package_structure():
     """创建示例包结构"""
     package_name = "example_package"
@@ -33,7 +34,8 @@ def create_package_structure():
 
     # 创建__init__.py
     with open(f"{package_name}/__init__.py", "w", encoding="utf-8") as f:
-        f.write('''"""
+        f.write(
+            '''"""
 示例包
 这是一个用于演示包结构的示例包
 """
@@ -53,11 +55,13 @@ def get_package_info():
     }
 
 print("包已初始化")
-''')
+'''
+        )
 
     # 创建calculator模块
     with open(f"{package_name}/calculator.py", "w", encoding="utf-8") as f:
-        f.write('''"""
+        f.write(
+            '''"""
 计算器模块
 提供基本的数学运算功能
 """
@@ -87,11 +91,13 @@ def power(base, exponent):
 # 模块级别的常量
 PI = 3.14159
 E = 2.71828
-''')
+'''
+        )
 
     # 创建utils模块
     with open(f"{package_name}/utils.py", "w", encoding="utf-8") as f:
-        f.write('''"""
+        f.write(
+            '''"""
 工具函数模块
 提供常用的工具函数
 """
@@ -132,25 +138,33 @@ def factorial(n):
 def format_number(num, decimals=2):
     """格式化数字"""
     return f"{num:.{decimals}f}"
-''')
+'''
+        )
 
     # 创建subpackage
     os.makedirs(f"{package_name}/subpackage", exist_ok=True)
 
     # 创建subpackage的__init__.py
-    with open(f"{package_name}/subpackage/__init__.py", "w", encoding="utf-8") as f:
-        f.write('''"""
+    with open(
+        f"{package_name}/subpackage/__init__.py", "w", encoding="utf-8"
+    ) as f:
+        f.write(
+            '''"""
 子包初始化
 """
 
 from . import geometry
 
 __all__ = ["geometry"]
-''')
+'''
+        )
 
     # 创建geometry子模块
-    with open(f"{package_name}/subpackage/geometry.py", "w", encoding="utf-8") as f:
-        f.write('''"""
+    with open(
+        f"{package_name}/subpackage/geometry.py", "w", encoding="utf-8"
+    ) as f:
+        f.write(
+            '''"""
 几何计算模块
 提供几何形状的计算功能
 """
@@ -187,10 +201,12 @@ class Rectangle:
 def triangle_area(base, height):
     """计算三角形的面积"""
     return 0.5 * base * height
-''')
+'''
+        )
 
     print(f"包结构创建完成: {package_name}")
     return package_name
+
 
 # 创建包结构
 package_name = create_package_structure()
@@ -248,19 +264,22 @@ except ImportError as e:
 # 3. 包的__init__.py的作用
 print("\n3. __init__.py文件的作用:")
 
-print("""
+print(
+    """
 __init__.py文件的主要作用：
 1. 将目录标识为Python包
 2. 定义包级别的属性和方法
 3. 控制包的导入行为(__all__)
 4. 执行包级别的初始化代码
 5. 提供包的文档字符串
-""")
+"""
+)
 
 # 4. 包的设计原则
 print("\n4. 包的设计原则:")
 
-print("""
+print(
+    """
 良好的包设计原则：
 1. 功能内聚：相关功能放在同一个包中
 2. 层次清晰：使用子包组织复杂的结构
@@ -269,7 +288,8 @@ print("""
 5. 文档完善：为包和模块提供文档字符串
 6. 依赖清晰：避免循环依赖
 7. 测试完整：为包提供单元测试
-""")
+"""
+)
 
 # 5. 实际项目中的包结构示例
 print("\n5. 实际项目包结构示例:")
@@ -306,13 +326,14 @@ print(project_structure)
 
 # 清理创建的示例包
 import shutil
+
 try:
     shutil.rmtree(package_name)
     print(f"\n已清理示例包: {package_name}")
 except Exception as e:
     print(f"清理失败: {e}")
 
-print("\n" + "="*30 + " 包结构设计总结 " + "="*30)
+print("\n" + "=" * 30 + " 包结构设计总结 " + "=" * 30)
 print("1. 使用__init__.py定义包的接口")
 print("2. 合理组织子包和模块层次")
 print("3. 通过__all__控制公共API")

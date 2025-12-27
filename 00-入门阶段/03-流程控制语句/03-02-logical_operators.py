@@ -16,10 +16,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -27,12 +29,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -45,11 +49,14 @@ def show_magic_intro():
     animate_text("掌握逻辑魔法，让你的程序能够做出更复杂的决策！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
 
+
 # 启动魔法课程
 show_magic_intro()
 
 show_title("🔍 什么是逻辑运算符？")
-print_with_delay("逻辑运算符用于组合或修改条件语句，让我们可以表达更复杂的逻辑关系！")
+print_with_delay(
+    "逻辑运算符用于组合或修改条件语句，让我们可以表达更复杂的逻辑关系！"
+)
 print_with_delay("Python中有三种基本的逻辑运算符：")
 print_with_delay("✅ and (与)：当所有条件都为真时，结果才为真")
 print_with_delay("✅ or (或)：当至少有一个条件为真时，结果就为真")
@@ -152,7 +159,9 @@ is_member = True
 age = 16
 has_fine = False
 
-print_with_delay(f"是否会员：{is_member} | 年龄：{age} 岁 | 有罚款：{has_fine}")
+print_with_delay(
+    f"是否会员：{is_member} | 年龄：{age} 岁 | 有罚款：{has_fine}"
+)
 if is_member and (age >= 15) and not has_fine:
     print_with_delay("✅ 你可以借阅这本高级魔法书籍！")
     print_with_delay("📚 请按时归还，不要损坏书籍。")
@@ -170,7 +179,9 @@ has_magic_skill = True
 has_adventure_experience = False
 has_protection_amulet = True
 
-print_with_delay(f"会魔法：{has_magic_skill} | 有冒险经验：{has_adventure_experience} | 有护符：{has_protection_amulet}")
+print_with_delay(
+    f"会魔法：{has_magic_skill} | 有冒险经验：{has_adventure_experience} | 有护符：{has_protection_amulet}"
+)
 if has_magic_skill and (has_adventure_experience or has_protection_amulet):
     print_with_delay("✅ 你可以参加这次魔法冒险！")
     print_with_delay("🧙‍♂️ 祝你好运，勇敢的魔法师！")
@@ -187,14 +198,17 @@ print_with_delay("Python中的逻辑运算符具有短路特性，这意味着�
 print_with_delay("✅ 对于and：如果第一个条件为False，就不会检查第二个条件")
 print_with_delay("✅ 对于or：如果第一个条件为True，就不会检查第二个条件")
 
+
 # 示例9：演示短路逻辑
 def is_expensive():
     print_with_delay("💰 正在检查价格...")
     return True
 
+
 def is_beautiful():
     print_with_delay("🌸 正在检查外观...")
     return False
+
 
 print_with_delay("\n演示and的短路特性：")
 if False and is_expensive():

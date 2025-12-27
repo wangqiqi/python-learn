@@ -10,7 +10,9 @@
 - 练习时注意Lambda函数的使用场景
 - 可尝试结合内置函数使用Lambda
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -19,6 +21,7 @@ def show_magic_intro():
     for i in range(3):
         time.sleep(0.5)
         print("... 正在唤醒一次性魔法能量 ...")
+
 
 show_magic_intro()
 
@@ -46,9 +49,11 @@ time.sleep(1)
 print("\n🧪 示例2：Lambda魔法与普通魔法的对比")
 print("🔍 让我们看看Lambda魔法和普通魔法的区别：")
 
+
 # 普通函数
 def multiply_normal(x, y):
     return x * y
+
 
 # Lambda函数
 multiply_lambda = lambda x, y: x * y
@@ -112,7 +117,11 @@ print("\n🧪 示例5：Lambda魔法与条件表达式的结合")
 print("🔮 Lambda魔法可以包含简单的条件判断，增加魔法的灵活性！")
 
 # 创建一个包含条件判断的lambda函数
-grade_magic = lambda score: "优秀" if score >= 90 else "良好" if score >= 80 else "及格" if score >= 60 else "不及格"
+grade_magic = lambda score: (
+    "优秀"
+    if score >= 90
+    else "良好" if score >= 80 else "及格" if score >= 60 else "不及格"
+)
 
 # 使用这个lambda函数
 time.sleep(0.8)
@@ -132,15 +141,19 @@ wizards = [
     {"name": "哈利波特", "power": 95, "age": 17},
     {"name": "赫敏", "power": 98, "age": 17},
     {"name": "罗恩", "power": 85, "age": 17},
-    {"name": "邓布利多", "power": 100, "age": 110}
+    {"name": "邓布利多", "power": 100, "age": 110},
 ]
 
 print("\n魔法师列表：")
 for wizard in wizards:
-    print(f"  {wizard['name']} - 魔力值：{wizard['power']}, 年龄：{wizard['age']}")
+    print(
+        f"  {wizard['name']} - 魔力值：{wizard['power']}, 年龄：{wizard['age']}"
+    )
 
 # 按照魔力值排序
-wizards_sorted_by_power = sorted(wizards, key=lambda x: x["power"], reverse=True)
+wizards_sorted_by_power = sorted(
+    wizards, key=lambda x: x["power"], reverse=True
+)
 
 print("\n按魔力值从高到低排序：")
 for wizard in wizards_sorted_by_power:

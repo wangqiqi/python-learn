@@ -14,14 +14,16 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法封印盒的奇妙世界！✨")
     print("正在打开魔法书...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法书已完全打开！\n")
+
 
 show_magic_intro()
 
@@ -92,11 +94,14 @@ time.sleep(0.5)
 # 作为函数的返回值
 print("\n✨ 打包返回咒语：函数可以将多个值打包成一个封印盒返回！")
 time.sleep(0.5)
+
+
 def get_wizard_info():
     name = "哈利波特"
     age = 18
     house = "格兰芬多"
     return name, age, house  # 自动打包成元组
+
 
 wizard_info = get_wizard_info()
 print(f"函数返回的封印盒: {wizard_info}")
@@ -119,7 +124,7 @@ time.sleep(0.5)
 locations = {
     (39.9042, 116.4074): "北京",
     (31.2304, 121.4737): "上海",
-    (22.5431, 114.0579): "深圳"
+    (22.5431, 114.0579): "深圳",
 }
 
 print(f"坐标(39.9042, 116.4074)对应的城市: {locations[(39.9042, 116.4074)]}")

@@ -13,15 +13,19 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python异常处理魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天我们将学习更高级的异常处理魔法组合，\n让你的程序在面对各种情况时都能优雅地应对！\n")
+
+    print(
+        "🧙‍♂️ 今天我们将学习更高级的异常处理魔法组合，\n让你的程序在面对各种情况时都能优雅地应对！\n"
+    )
+
 
 show_magic_intro()
 
@@ -45,7 +49,9 @@ else:
     print("🎊 恭喜你，成功施展了一段完美的数学魔法！")
 
 print("\n===== 🔄 try-except-finally 魔法组合 =====")
-print("这个魔法组合的特点是：无论魔法是否成功，finally部分的魔法总是会被执行！\n")
+print(
+    "这个魔法组合的特点是：无论魔法是否成功，finally部分的魔法总是会被执行！\n"
+)
 
 # 示例5：try-except-finally魔法组合
 print("📜 正在施展'资源回收'魔法...")

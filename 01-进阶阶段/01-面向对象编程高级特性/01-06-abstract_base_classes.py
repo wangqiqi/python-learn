@@ -6,9 +6,10 @@ Python魔法学院 - 面向对象编程高级特性示例代码
 """
 
 # ========== 抽象基类 ==========
-print("\n" + "="*50 + " 抽象基类 (ABC - Abstract Base Classes) " + "="*50)
+print("\n" + "=" * 50 + " 抽象基类 (ABC - Abstract Base Classes) " + "=" * 50)
 
 from abc import ABC, abstractmethod
+
 
 # 定义抽象基类
 class Shape(ABC):
@@ -26,6 +27,7 @@ class Shape(ABC):
     def description(self):
         return f"这是一个{self.__class__.__name__}"
 
+
 # 具体子类
 class Rectangle(Shape):
     def __init__(self, width, height):
@@ -41,6 +43,7 @@ class Rectangle(Shape):
     def __str__(self):
         return f"矩形 [宽={self.width}, 高={self.height}]"
 
+
 # 具体子类
 class Circle(Shape):
     def __init__(self, radius):
@@ -48,14 +51,17 @@ class Circle(Shape):
 
     def area(self):
         import math
-        return math.pi * self.radius ** 2
+
+        return math.pi * self.radius**2
 
     def perimeter(self):
         import math
+
         return 2 * math.pi * self.radius
 
     def __str__(self):
         return f"圆形 [半径={self.radius}]"
+
 
 # 测试抽象基类
 print("创建各种形状:")
@@ -68,7 +74,7 @@ for shape in shapes:
     print(f"  描述: {shape.description()}")
     print()
 
-print("="*30 + " 抽象基类的作用 " + "="*30)
+print("=" * 30 + " 抽象基类的作用 " + "=" * 30)
 print("1. 定义接口规范")
 print("2. 确保子类实现必要的方法")
 print("3. 提供多态支持")
@@ -82,7 +88,8 @@ except TypeError as e:
     print(f"错误: {e}")
 
 # 自定义抽象基类
-print("\n" + "="*30 + " 自定义抽象基类示例 " + "="*30)
+print("\n" + "=" * 30 + " 自定义抽象基类示例 " + "=" * 30)
+
 
 class Animal(ABC):
     @abstractmethod
@@ -93,12 +100,14 @@ class Animal(ABC):
     def move(self):
         pass
 
+
 class Dog(Animal):
     def make_sound(self):
         return "汪汪汪"
 
     def move(self):
         return "跑步"
+
 
 class Bird(Animal):
     def make_sound(self):
@@ -107,15 +116,19 @@ class Bird(Animal):
     def move(self):
         return "飞翔"
 
+
 # 使用多态
 def animal_show(animal):
-    print(f"{animal.__class__.__name__}: {animal.make_sound()}, 移动方式: {animal.move()}")
+    print(
+        f"{animal.__class__.__name__}: {animal.make_sound()}, 移动方式: {animal.move()}"
+    )
+
 
 animals = [Dog(), Bird()]
 for animal in animals:
     animal_show(animal)
 
-print("\n" + "="*30 + " 抽象基类最佳实践 " + "="*30)
+print("\n" + "=" * 30 + " 抽象基类最佳实践 " + "=" * 30)
 print("1. 使用ABC模块定义抽象基类")
 print("2. 使用@abstractmethod装饰器标记抽象方法")
 print("3. 抽象类不能被直接实例化")

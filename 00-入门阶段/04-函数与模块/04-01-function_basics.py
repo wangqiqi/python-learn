@@ -10,7 +10,9 @@
 - 练习时注意参数的传递规则
 - 可尝试创建自己的简单函数
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -19,6 +21,7 @@ def show_magic_intro():
     for i in range(3):
         time.sleep(0.5)
         print("... 正在解锁函数魔法 ...")
+
 
 show_magic_intro()
 
@@ -30,11 +33,13 @@ print("它是一段具有特定功能的代码，可以被你随时'念诵'（�
 time.sleep(1)
 print("\n🧪 示例1：定义一个简单的魔法咒语（函数）")
 
+
 # 定义一个简单的函数
 def say_hello():
     """打印一条魔法问候信息"""
     print("👋 你好，欢迎来到Python魔法学院！")
     print("✨ 准备好学习神奇的函数魔法了吗？")
+
 
 # 调用函数
 print("\n🧙‍♂️ 正在施展魔法咒语...")
@@ -44,11 +49,13 @@ say_hello()
 time.sleep(1)
 print("\n🧪 示例2：带参数的魔法问候函数")
 
+
 # 带参数的函数
 def greet(name):
     """向指定的人打招呼"""
     print(f"🧙‍♂️ 你好，{name}！欢迎加入魔法学院！")
     print(f"📚 我们将一起学习创造神奇的Python魔法！")
+
 
 # 调用带参数的函数
 time.sleep(0.8)
@@ -57,11 +64,13 @@ greet("小魔法师")
 time.sleep(1)
 print("\n🧪 示例3：多个参数的魔法函数")
 
+
 # 带多个参数的函数
 def introduce_magic(name, magic_type):
     """介绍魔法师和他的专长"""
     print(f"🌟 {name}是一位强大的{magic_type}魔法师！")
     print(f"💫 {magic_type}魔法可以创造出惊人的效果！")
+
 
 # 调用带多个参数的函数
 time.sleep(0.8)

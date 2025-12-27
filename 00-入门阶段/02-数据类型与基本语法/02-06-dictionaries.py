@@ -16,12 +16,13 @@
 # 导入必要的魔法卷轴
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     """展示神秘的魔法开场动画"""
     magic_sparks = ["✨", "🌟", "💫", "⚡"]
     for spark in magic_sparks * 2:
-        print(spark, end=' ', flush=True)
+        print(spark, end=" ", flush=True)
         time.sleep(0.2)
     print()
     time.sleep(0.5)
@@ -30,11 +31,13 @@ def show_magic_intro():
     print("它就像一个魔法索引卡片盒，让我们能够快速查找和管理信息！\n")
     time.sleep(1)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带装饰的标题"""
@@ -42,16 +45,17 @@ def show_title(title):
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
 
+
 # 启动魔法展示
 show_magic_intro()
 
 # 7. 字典（dict） - 魔法索引卡片盒
 show_title("🗂️ 字典类型 - 魔法索引卡片盒")
 student = {
-    'name': '小明',
-    'age': 18,
-    'grade': '高三',
-    'subjects': ['数学', '物理', '化学']
+    "name": "小明",
+    "age": 18,
+    "grade": "高三",
+    "subjects": ["数学", "物理", "化学"],
 }
 
 print_with_delay(f"✨ 学生字典: {student}")
@@ -64,11 +68,11 @@ print_with_delay(f"✨ 字典中的键: {list(student.keys())}")
 print_with_delay(f"✨ 字典中的值: {list(student.values())}")
 
 # 添加新的键值对
-student['score'] = 95
+student["score"] = 95
 print_with_delay(f"✨ 添加成绩后: {student}")
 
 # 修改现有值
-student['age'] = 19
+student["age"] = 19
 print_with_delay(f"✨ 修改年龄后: {student}")
 
 # 检查键是否存在
@@ -82,4 +86,6 @@ print_with_delay("\n✨ 字典的魔法用途：")
 print_with_delay("1. 存储和快速查找具有唯一标识符的数据")
 print_with_delay("2. 表示实体对象及其属性")
 print_with_delay("3. 配置信息的存储")
-print_with_delay("字典就像一个有魔法的索引卡片盒，通过键可以快速找到对应的值！")
+print_with_delay(
+    "字典就像一个有魔法的索引卡片盒，通过键可以快速找到对应的值！"
+)

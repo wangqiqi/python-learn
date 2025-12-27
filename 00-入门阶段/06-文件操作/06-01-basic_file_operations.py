@@ -13,19 +13,24 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python文件操作魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天我们将学习如何操作魔法书（文件），\n从基础的读写到高级的魔法技巧！\n")
+
+    print(
+        "🧙‍♂️ 今天我们将学习如何操作魔法书（文件），\n从基础的读写到高级的魔法技巧！\n"
+    )
+
 
 show_magic_intro()
 
 # 欢迎来到魔法书图书馆！这里收藏了各种神奇的魔法书，让我们一起学习如何阅读和编写它们吧！
+
 
 # 炫酷的加载动画
 def loading_spell(message):
@@ -36,6 +41,7 @@ def loading_spell(message):
         print(".", end="", flush=True)
     time.sleep(0.5)
     print(" ✨")
+
 
 # 1. 基本的魔法书打开和关闭
 loading_spell("正在准备第一个魔法实验")
@@ -93,7 +99,7 @@ loading_spell("3.1 已使用write()魔法写入新咒语")
 spells_to_write = [
     "💧 水元素魔法：Aguamenti!\n",
     "❄️ 冰元素魔法：Glacius!\n",
-    "⚡ 闪电魔法：Expelliarmus!\n"
+    "⚡ 闪电魔法：Expelliarmus!\n",
 ]
 
 with open("elemental_spells.txt", "w", encoding="utf-8") as spellbook:

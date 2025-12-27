@@ -11,7 +11,9 @@
 - 练习时注意字符串拼接的多种方法
 - 可尝试使用转义字符来表示特殊符号
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -25,11 +27,13 @@ def show_magic_intro():
     print("\n" + "*" * 40)
     time.sleep(0.5)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带装饰的标题"""
@@ -37,17 +41,18 @@ def show_title(title):
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
 
+
 # 启动魔法开场动画
 show_magic_intro()
 
 # 3. 字符串（str） - 文字魔法师
 show_title("📝 字符串类型 - 文字魔法师")
-name = '小明'
+name = "小明"
 message = "你好，欢迎学习Python！"
-poem = '''床前明月光，
+poem = """床前明月光，
 疑是地上霜。
 举头望明月，
-低头思故乡。'''
+低头思故乡。"""
 
 print_with_delay(f"✨ 名字: {name}")
 print_with_delay(f"✨ 消息: {message}")

@@ -11,7 +11,9 @@
 - 练习时注意元组的创建方式和访问方法
 - 可尝试探索元组在实际编程中的应用场景
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -25,11 +27,13 @@ def show_magic_intro():
     print("\n" + "*" * 40)
     time.sleep(0.5)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带装饰的标题"""
@@ -37,14 +41,15 @@ def show_title(title):
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
 
+
 # 启动魔法开场动画
 show_magic_intro()
 
 # 6. 元组（tuple） - 不可变的魔法容器
 show_title("🔒 元组类型 - 不可变的魔法容器")
-colors = ('红', '绿', '蓝')
+colors = ("红", "绿", "蓝")
 coordinates = (10, 20)
-mixed_tuple = ('Python', 3.8, True)
+mixed_tuple = ("Python", 3.8, True)
 
 print_with_delay(f"✨ 颜色元组: {colors}")
 print_with_delay(f"✨ 坐标元组: {coordinates}")
@@ -58,7 +63,7 @@ print_with_delay(f"✨ 元组长度: {len(colors)}")
 
 # 元组的不可变性特性
 try:
-    colors[0] = '黄'  # 尝试修改元组元素
+    colors[0] = "黄"  # 尝试修改元组元素
 except TypeError:
     print_with_delay("✨ 提示: 无法修改元组中的元素，因为元组是不可变的！")
 

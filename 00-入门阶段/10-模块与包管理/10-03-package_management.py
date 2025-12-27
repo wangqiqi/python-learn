@@ -13,28 +13,32 @@
 - 练习时注意子包和模块之间的引用关系
 - 可尝试创建自己的包来组织相关功能模块
 """
-import time
 import os
+import time
 import shutil
+
 
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到霍格沃茨魔法学院的魔法书架课堂！\n")
     print("🧙‍♂️ 今天我们将学习如何创建和管理魔法书架（包）！\n")
-    
+
     # 炫酷的加载动画
     for i in range(3):
-        print("🌟 " * (i+1) + "正在注入魔力" + "..." * (i+1))
+        print("🌟 " * (i + 1) + "正在注入魔力" + "..." * (i + 1))
         time.sleep(0.5)
-    
+
     print("\n✨ 魔法书架已准备就绪！让我们开始学习包的创建与管理吧！\n")
 
+
 show_magic_intro()
+
 
 # 添加延迟的打印函数
 def print_with_delay(text, delay=0.5):
     print(text)
     time.sleep(delay)
+
 
 # 创建模拟文件的辅助函数
 def create_mock_file(filename, content):
@@ -43,13 +47,14 @@ def create_mock_file(filename, content):
         dirname = os.path.dirname(filename)
         if dirname and not os.path.exists(dirname):
             os.makedirs(dirname)
-        
-        with open(filename, 'w', encoding='utf-8') as f:
+
+        with open(filename, "w", encoding="utf-8") as f:
             f.write(content)
         return True
     except Exception as e:
         print(f"⚠️ 创建魔法文件失败: {e}")
         return False
+
 
 # 移除模拟目录的辅助函数
 def remove_mock_directory(dirname):
@@ -61,12 +66,15 @@ def remove_mock_directory(dirname):
         print(f"⚠️ 移除魔法目录失败: {e}")
         return False
 
+
 # =======================================================
 # 📜 魔法书架（包）的基本概念
 # =======================================================
 print_with_delay("\n📜 魔法书架（包）的基本概念")
 print_with_delay("在魔法世界中，魔法书架是存放多个魔法卷轴的重要容器。")
-print_with_delay("在Python中，包是包含多个模块的目录，必须包含__init__.py文件！\n")
+print_with_delay(
+    "在Python中，包是包含多个模块的目录，必须包含__init__.py文件！\n"
+)
 
 # =======================================================
 # 📜 创建一个魔法书架（包）
@@ -120,45 +128,63 @@ from .air_spells import air
 """
 
 # 元素魔法模块内容
-fire_spells_content = """# fire_spells.py - 火系魔法卷轴
+fire_spells_content = (
+    """# fire_spells.py - 火系魔法卷轴
 
-""""""火系魔法""""""
+"""
+    """火系魔法"""
+    """
 
 def fire():
     return "🔥 释放火焰魔法！"
 
 class Fireball:
-    """"""火球魔法""""""
+    """
+    """火球魔法"""
+    """
     def __init__(self, intensity=1):
         self.intensity = intensity
         
     def cast(self):
         return f"🔥 释放了一个{self.intensity}级火球！"
 """
+)
 
-water_spells_content = """# water_spells.py - 水系魔法卷轴
+water_spells_content = (
+    """# water_spells.py - 水系魔法卷轴
 
-""""""水系魔法""""""
+"""
+    """水系魔法"""
+    """
 
 def water():
     return "💧 释放水流魔法！"
 """
+)
 
-earth_spells_content = """# earth_spells.py - 土系魔法卷轴
+earth_spells_content = (
+    """# earth_spells.py - 土系魔法卷轴
 
-""""""土系魔法""""""
+"""
+    """土系魔法"""
+    """
 
 def earth():
     return "🌍 释放大地魔法！"
 """
+)
 
-air_spells_content = """# air_spells.py - 风系魔法卷轴
+air_spells_content = (
+    """# air_spells.py - 风系魔法卷轴
 
-""""""风系魔法""""""
+"""
+    """风系魔法"""
+    """
 
 def air():
     return "💨 释放狂风魔法！"
 """
+)
 
 # 防御魔法子包的初始化内容
 defensive_init_content = """# defensive包的初始化文件
@@ -171,29 +197,41 @@ from .healing_spells import heal
 """
 
 # 防御魔法模块内容
-shield_spells_content = """# shield_spells.py - 护盾魔法卷轴
+shield_spells_content = (
+    """# shield_spells.py - 护盾魔法卷轴
 
-""""""护盾魔法""""""
+"""
+    """护盾魔法"""
+    """
 
 def shield():
     return "🛡️ 召唤保护护盾！"
 """
+)
 
-barrier_spells_content = """# barrier_spells.py - 屏障魔法卷轴
+barrier_spells_content = (
+    """# barrier_spells.py - 屏障魔法卷轴
 
-""""""屏障魔法""""""
+"""
+    """屏障魔法"""
+    """
 
 def barrier():
     return "🧱 竖起坚固屏障！"
 """
+)
 
-healing_spells_content = """# healing_spells.py - 治疗魔法卷轴
+healing_spells_content = (
+    """# healing_spells.py - 治疗魔法卷轴
 
-""""""治疗魔法""""""
+"""
+    """治疗魔法"""
+    """
 
 def heal():
     return "🌟 释放治疗之光！"
 """
+)
 
 # 展示包内容
 print_with_delay("\n📜 魔法书架初始化咒语（__init__.py）：")
@@ -234,7 +272,9 @@ print_with_delay("  4. 执行包初始化代码")
 # 🧠 魔法师的小贴士：相对导入与绝对导入
 # =======================================================
 print_with_delay("\n🧠 魔法师的小贴士：相对导入与绝对导入")
-print_with_delay("在魔法书架中，我们可以使用相对导入来引用同一魔法书架中的其他卷轴：")
+print_with_delay(
+    "在魔法书架中，我们可以使用相对导入来引用同一魔法书架中的其他卷轴："
+)
 print_with_delay("\n相对导入：")
 print_with_delay("from . import other_spell  # 导入同一魔法书架的其他卷轴")
 print_with_delay("from .elemental import fire  # 导入子书架的卷轴")
@@ -251,7 +291,9 @@ print_with_delay("  - 使用有意义的名称为你的包和模块命名")
 print_with_delay("  - 添加清晰的文档字符串来说明魔法书架的用途！")
 
 print_with_delay("\n✅ 恭喜你！你已经学会了如何创建和管理Python魔法书架！")
-print_with_delay("  在下一节课中，我们将学习如何安装和管理来自魔法商店的魔法！")
+print_with_delay(
+    "  在下一节课中，我们将学习如何安装和管理来自魔法商店的魔法！"
+)
 
 print_with_delay("\n🧹 清理临时魔法书架...")
 # 移除临时创建的目录

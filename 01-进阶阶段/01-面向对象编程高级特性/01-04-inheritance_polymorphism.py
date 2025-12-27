@@ -6,7 +6,8 @@ Python魔法学院 - 面向对象编程高级特性示例代码
 """
 
 # ========== 继承与多态 ==========
-print("\n" + "="*50 + " 继承与多态 " + "="*50)
+print("\n" + "=" * 50 + " 继承与多态 " + "=" * 50)
+
 
 # 父类（基类）
 class Vehicle:
@@ -25,6 +26,7 @@ class Vehicle:
     def start_engine(self):
         return "引擎启动"
 
+
 # 子类（派生类）
 class CarInherit(Vehicle):
     def __init__(self, brand, model):
@@ -39,6 +41,7 @@ class CarInherit(Vehicle):
     # 重写父类方法
     def start_engine(self):
         return f"{self.brand} {self.model}引擎启动"
+
 
 # 另一个子类
 class ElectricCar(Vehicle):
@@ -55,10 +58,12 @@ class ElectricCar(Vehicle):
         self.charge_level = min(100, self.charge_level + percentage)
         return f"充电至{self.charge_level}%"
 
+
 # 多态示例
 def start_vehicle(vehicle):
     # 不关心vehicle是哪个具体子类，只需要它有start_engine方法
     print(vehicle.start_engine())
+
 
 # 创建不同类型的车辆
 regular_vehicle = Vehicle("Generic")
@@ -75,15 +80,18 @@ start_vehicle(regular_vehicle)
 start_vehicle(car_inherit)
 start_vehicle(electric_car)
 
-print("\n" + "="*30 + " 多重继承示例 " + "="*30)
+print("\n" + "=" * 30 + " 多重继承示例 " + "=" * 30)
+
 
 class Flyable:
     def fly(self):
         return "正在飞行"
 
+
 class Swimmable:
     def swim(self):
         return "正在游泳"
+
 
 class AmphibiousVehicle(Vehicle, Flyable, Swimmable):
     def __init__(self, brand):
@@ -94,6 +102,7 @@ class AmphibiousVehicle(Vehicle, Flyable, Swimmable):
         self.mode = mode
         return f"切换到{mode}模式"
 
+
 amphibious = AmphibiousVehicle("FutureCar")
 print(f"品牌: {amphibious.brand}")
 print(amphibious.switch_mode("air"))
@@ -101,10 +110,10 @@ print(amphibious.fly())
 print(amphibious.switch_mode("water"))
 print(amphibious.swim())
 
-print("\n" + "="*30 + " MRO (Method Resolution Order) " + "="*30)
+print("\n" + "=" * 30 + " MRO (Method Resolution Order) " + "=" * 30)
 print(f"AmphibiousVehicle的MRO: {AmphibiousVehicle.__mro__}")
 
-print("\n" + "="*30 + " 继承原则 " + "="*30)
+print("\n" + "=" * 30 + " 继承原则 " + "=" * 30)
 print("1. 子类可以继承父类的属性和方法")
 print("2. 子类可以重写父类的方法")
 print("3. 子类可以添加新的属性和方法")

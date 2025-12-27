@@ -10,16 +10,19 @@
 - 尝试修改代码中的内容，体验不同的魔法效果
 - 思考如何将这些基础魔法组合成更强大的魔法
 """
+
 import time  # 导入time模块，用于添加炫酷的魔法效果
+
 
 # 魔法开场动画
 def show_magic_intro():
     """展示一段炫酷的魔法学院开场动画"""
     print("\n正在启动魔法学院系统...")
     for i in range(3):
-        print("🔮 魔法能量加载中" + "." * (i+1), end="\r")
+        print("🔮 魔法能量加载中" + "." * (i + 1), end="\r")
         time.sleep(0.5)
     print("\n✨ 欢迎来到Python魔法学院！✨\n")
+
 
 show_magic_intro()
 
@@ -30,7 +33,7 @@ print("=" * 50)  # 魔法分隔线
 
 # ⏳ 魔法准备中...
 for i in range(3):
-    print("🧙‍♂️ 魔法师正在准备下一个魔法" + "." * (i+1))
+    print("🧙‍♂️ 魔法师正在准备下一个魔法" + "." * (i + 1))
     time.sleep(0.5)
 
 # 第二部分：个性化问候魔法 🎭
@@ -54,14 +57,15 @@ print(f"🔢 数学魔法：10 * 10 = {10 * 10}")  # 进阶乘法魔法
 # 第五部分：魔法函数创建 🎉
 print("\n# 第五部分：魔法函数创建 🎉")
 
+
 def welcome_to_magic_academy():
     """这个魔法会给你一个热烈的Python魔法学院欢迎仪式！
-    
+
     魔法效果：
     - 展示华丽的魔法欢迎界面
     - 给予魔法学徒鼓励和信心
     - 激发学习Python魔法的热情
-    
+
     施法步骤：
     只需调用welcome_to_magic_academy()魔法咒语即可
     """
@@ -72,6 +76,7 @@ def welcome_to_magic_academy():
     print("🧠 魔法编程的乐趣在于创造和解决问题，享受这个过程吧！ 🧠")
     print("👨‍🏫 你已经迈出了成为Python魔法师的第一步，非常棒！ 👩‍🏫")
     print("✨" * 30)
+
 
 # 🚀 施展最终欢迎魔法，开始精彩的魔法编程之旅！
 welcome_to_magic_academy()
@@ -86,10 +91,10 @@ try:
     # ⏳ 添加一点期待感...
     print("\n🙋 等一下，我还不知道你叫什么名字呢？")
     time.sleep(1)
-    
+
     # 🎤 询问用户的名字
     user_name = input("请输入你的名字: ")
-    
+
     # 🎨 为不同的名字创建个性化的欢迎信息
     if user_name:
         # 🎭 添加一些有趣的个性化反应
@@ -97,15 +102,15 @@ try:
             "小明": "哇！小明是一个很常见但很亲切的名字呢！",
             "小红": "小红你好！很高兴认识你！",
             "张三": "你好，张三同学！欢迎学习Python！",
-            "李四": "李四你好！Python编程很有趣，对吧？"
+            "李四": "李四你好！Python编程很有趣，对吧？",
         }
-        
+
         print(f"\n👋 你好, {user_name}！很高兴认识你！")
         if user_name in special_names:
             print(f"💬 {special_names[user_name]}")
-        
+
         print(f"🎯 {user_name}，让我们一起在Python的世界里探索吧！")
-        
+
         # 🎆 添加一个炫酷的名字动画效果
         print("\n✨ 让我为你制作一个专属的欢迎横幅！ ✨")
         time.sleep(1)

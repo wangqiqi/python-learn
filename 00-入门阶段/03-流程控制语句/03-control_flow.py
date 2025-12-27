@@ -8,8 +8,9 @@
 """
 
 # 导入必要的模块
-import time
 import random
+import time
+
 
 # 添加一些动画效果的函数
 def print_with_delay(text, delay=0.3):
@@ -17,25 +18,32 @@ def print_with_delay(text, delay=0.3):
     print(text)
     time.sleep(delay)
 
+
 def show_title(title):
     """显示带有装饰的标题"""
     print_with_delay(f"\n{'='*5} {title} {'='*5}")
 
+
 def animate_text(text, delay=0.1):
     """逐字打印文本，创造打字机效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
 
+
 # 欢迎来到Python流程控制的奇妙世界！
 print("🚀 欢迎来到Python流程控制大冒险！ 🚀")
-animate_text("在这个旅程中，我们将学习如何让程序做出决策和重复执行任务...", 0.05)
+animate_text(
+    "在这个旅程中，我们将学习如何让程序做出决策和重复执行任务...", 0.05
+)
 print("\n想象一下：你是一个机器人，需要根据不同情况做出不同的反应！\n")
 
 # 第一部分：条件判断 - 程序的决策能力
 show_title("🧠 第一部分：条件判断 - 程序的决策能力")
-print_with_delay("条件判断就像给程序装上了大脑，让它能够根据不同情况做出不同的选择！")
+print_with_delay(
+    "条件判断就像给程序装上了大脑，让它能够根据不同情况做出不同的选择！"
+)
 
 # 基本的if语句
 show_title("✅ 基本的if语句 - 简单的决策")
@@ -142,8 +150,10 @@ print_with_delay("循环语句让程序能够重复执行某些任务，节省�
 
 # for循环遍历列表
 show_title("🔄 for循环遍历列表 - 依次处理每个元素")
-print_with_delay("for循环就像一个 conveyor belt(传送带)，依次处理列表中的每个元素！")
-fruits = ['苹果', '香蕉', '橙子', '葡萄', '西瓜']
+print_with_delay(
+    "for循环就像一个 conveyor belt(传送带)，依次处理列表中的每个元素！"
+)
+fruits = ["苹果", "香蕉", "橙子", "葡萄", "西瓜"]
 
 print_with_delay("🍎 水果店里有：")
 for fruit in fruits:
@@ -151,11 +161,11 @@ for fruit in fruits:
 
 print_with_delay("\n我来品尝一下这些水果：")
 for fruit in fruits:
-    if fruit == '苹果':
+    if fruit == "苹果":
         print_with_delay(f"🍎 我喜欢吃{fruit}，又脆又甜！")
-    elif fruit == '香蕉':
+    elif fruit == "香蕉":
         print_with_delay(f"🍌 {fruit}是我的最爱，软软糯糯的！")
-    elif fruit == '橙子':
+    elif fruit == "橙子":
         print_with_delay(f"🍊 {fruit}富含维生素C，对身体好！")
     else:
         print_with_delay(f"😋 这个{fruit}也很不错！")
@@ -203,7 +213,9 @@ print_with_delay(f"\n✨ 1到10的和是：{sum_result}")
 
 # break语句示例
 show_title("🚨 break语句示例 - 提前结束循环")
-print_with_delay("当我们找到想要的东西或遇到特殊情况时，可以使用break语句提前结束循环！")
+print_with_delay(
+    "当我们找到想要的东西或遇到特殊情况时，可以使用break语句提前结束循环！"
+)
 
 numbers = [1, 3, 5, 7, 9, 11, 13]
 target = 7
@@ -218,7 +230,9 @@ for number in numbers:
 
 # continue语句示例
 show_title("⏭️ continue语句示例 - 跳过当前循环")
-print_with_delay("当我们遇到不想处理的情况时，可以使用continue语句跳过当前循环，直接进入下一轮！")
+print_with_delay(
+    "当我们遇到不想处理的情况时，可以使用continue语句跳过当前循环，直接进入下一轮！"
+)
 
 print_with_delay("让我们只打印1到10之间的偶数：")
 for i in range(1, 11):
@@ -229,7 +243,9 @@ for i in range(1, 11):
 
 # 循环中的else子句示例
 show_title("🔄 else子句在循环中的使用 - 循环正常结束的奖励")
-print_with_delay("你知道吗？循环也可以有else子句！当循环正常结束（没有被break打断）时，就会执行else里的代码！")
+print_with_delay(
+    "你知道吗？循环也可以有else子句！当循环正常结束（没有被break打断）时，就会执行else里的代码！"
+)
 
 # 检查是否为质数
 num = random.randint(10, 50)  # 随机选一个10到50之间的数
@@ -263,11 +279,13 @@ for i in range(1, 6):
 
 # 列表推导式（高级用法，结合了循环和条件判断）
 show_title("✨ 列表推导式示例 - Python的优雅语法糖")
-print_with_delay("列表推导式是Python中非常优雅和高效的语法，可以在一行代码中创建和转换列表！")
+print_with_delay(
+    "列表推导式是Python中非常优雅和高效的语法，可以在一行代码中创建和转换列表！"
+)
 print_with_delay("它结合了循环和条件判断，让代码更加简洁！")
 
 # 创建一个包含1-10的平方的列表
-squares = [i ** 2 for i in range(1, 11)]
+squares = [i**2 for i in range(1, 11)]
 print_with_delay(f"1-10的平方: {squares}")
 
 # 创建一个包含1-10中偶数的列表
@@ -279,7 +297,9 @@ print_with_delay(f"及格的分数: {passed_scores}")
 # 实际应用示例：互动猜数字游戏
 show_title("🎮 实际应用示例：互动猜数字游戏")
 print_with_delay("现在，让我们用所学的知识来创建一个有趣的猜数字游戏吧！")
-print_with_delay("游戏规则：我会随机生成一个1到10之间的整数，你有3次机会来猜它！")
+print_with_delay(
+    "游戏规则：我会随机生成一个1到10之间的整数，你有3次机会来猜它！"
+)
 
 # 这里我们模拟一个简化版的游戏
 # 实际运行时，可以取消注释下面的代码进行真正的互动
@@ -289,13 +309,15 @@ target_number = random.randint(1, 10)
 guess_count = 0
 max_guesses = 3
 
-simulated_guesses = [random.randint(1, 10) for _ in range(3)]  # 生成3个随机猜测值
+simulated_guesses = [
+    random.randint(1, 10) for _ in range(3)
+]  # 生成3个随机猜测值
 
 for guess in simulated_guesses:
     guess_count += 1
     print_with_delay(f"\n第{guess_count}次猜测：")
     print_with_delay(f"  🤔 你猜的是：{guess}")
-    
+
     if guess == target_number:
         print_with_delay(f"  🎉 恭喜你猜对了！目标数字就是{target_number}。")
         print_with_delay(f"  🏆 你一共猜了{guess_count}次。")
@@ -304,7 +326,7 @@ for guess in simulated_guesses:
         print_with_delay(f"  ↗️ 猜小了，请再试一次。")
     else:
         print_with_delay(f"  ↘️ 猜大了，请再试一次。")
-    
+
     if guess_count == max_guesses:
         print_with_delay(f"\n❌ 很遗憾，你已经用完了所有{max_guesses}次机会！")
         print_with_delay(f"  🔍 正确的数字是：{target_number}")

@@ -18,10 +18,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -29,12 +31,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -47,11 +51,14 @@ def show_magic_intro():
     animate_text("这个神奇的魔法可以让你在循环正常结束时执行特殊代码！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
 
+
 # 启动魔法课程
 show_magic_intro()
 
 show_title("🔍 什么是循环的else子句？")
-print_with_delay("Python中的循环可以与else子句结合使用，这是Python的一个特性：")
+print_with_delay(
+    "Python中的循环可以与else子句结合使用，这是Python的一个特性："
+)
 print_with_delay("✅ else子句会在循环正常结束时执行（没有被break语句中断）")
 print_with_delay("✅ 这适用于for循环和while循环")
 print_with_delay("✅ 它可以用来判断循环是否找到了目标或完成了所有迭代")
@@ -103,7 +110,7 @@ user_inputs = ["马尔福", "赫敏"]
 
 for name in user_inputs:
     print_with_delay(f"\n> 用户输入的名字：{name}")
-    
+
     for valid_name in valid_names:
         if name == valid_name:
             print_with_delay(f"  ✅ 验证通过！'{name}'是有效的魔法师名字")
@@ -141,15 +148,15 @@ print_with_delay("（为了演示，我们直接告诉你正确密码是'magic12
 
 while attempt <= max_attempts:
     print_with_delay(f"\n第{attempt}次尝试：")
-    
+
     # 模拟用户输入
     if attempt == 3:
         user_password = "magic123"  # 最后一次尝试输入正确密码
     else:
         user_password = "wrong"
-    
+
     print_with_delay(f"  输入的密码：{'*' * len(user_password)}")
-    
+
     if user_password == secret_password:
         print_with_delay("  🎉 密码正确！")
         break  # 密码正确，中断循环
@@ -159,7 +166,7 @@ while attempt <= max_attempts:
             print_with_delay(f"  你还有{max_attempts - attempt}次机会")
         else:
             print_with_delay("  你已经用完了所有尝试机会")
-    
+
     attempt += 1
 else:
     # 只有当循环没有被break中断时才会执行（即所有尝试都失败）
@@ -171,6 +178,8 @@ print_with_delay("让我们看看循环else在实际编程中的应用场景！"
 
 # 示例6：素数判断
 print_with_delay("\n示例6：使用循环else判断素数")
+
+
 def is_prime(number):
     """判断一个数是否为素数"""
     if number <= 1:
@@ -179,15 +188,16 @@ def is_prime(number):
         return True
     if number % 2 == 0 or number % 3 == 0:
         return False
-    
+
     # 检查从5开始的所有可能的因数
     i = 5
     while i * i <= number:
         if number % i == 0 or number % (i + 2) == 0:
             return False
         i += 6
-    
+
     return True
+
 
 # 测试一些数字
 numbers_to_test = [17, 25, 29, 100]
@@ -208,7 +218,7 @@ file_lines = [
     "赫敏格兰杰 - 格兰芬多",
     "罗恩韦斯莱 - 格兰芬多",
     "德拉科马尔福 - 斯莱特林",
-    "# 课程安排"
+    "# 课程安排",
 ]
 
 search_text = "斯莱特林"
@@ -228,7 +238,9 @@ else:
 
 # 循环else的优缺点
 show_title("⚖️ 循环else的优缺点")
-print_with_delay("循环else是Python的一个独特特性，了解它的优缺点有助于我们更好地使用它：")
+print_with_delay(
+    "循环else是Python的一个独特特性，了解它的优缺点有助于我们更好地使用它："
+)
 
 print_with_delay("\n优点：")
 print_with_delay("✅ 可以优雅地处理'未找到'或'全部通过'的情况")

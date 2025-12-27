@@ -14,13 +14,15 @@
 - 可尝试扩展此工具模块添加自己需要的功能
 """
 
-import time
 import os
+import time
+
 
 def print_with_delay(text, delay=0.5):
     """添加延迟的打印函数，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def create_mock_file(filename, content):
     """创建模拟文件，用于演示模块和包"""
@@ -29,13 +31,14 @@ def create_mock_file(filename, content):
         dirname = os.path.dirname(filename)
         if dirname and not os.path.exists(dirname):
             os.makedirs(dirname)
-        
-        with open(filename, 'w', encoding='utf-8') as f:
+
+        with open(filename, "w", encoding="utf-8") as f:
             f.write(content)
         return True
     except Exception as e:
         print(f"⚠️ 创建文件失败: {e}")
         return False
+
 
 def remove_mock_file(filename):
     """移除模拟文件"""
@@ -47,6 +50,7 @@ def remove_mock_file(filename):
         print(f"⚠️ 移除文件失败: {e}")
         return False
 
+
 def create_mock_directory(dirname):
     """创建模拟目录，用于演示包结构"""
     try:
@@ -56,6 +60,7 @@ def create_mock_directory(dirname):
     except Exception as e:
         print(f"⚠️ 创建目录失败: {e}")
         return False
+
 
 def run_magic_scroll(script_content):
     """模拟运行魔法卷轴内容"""

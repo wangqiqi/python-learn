@@ -18,11 +18,12 @@
 
 import re
 
+
 # 🔍 基础魔法咒语：正则表达式语法
 def basic_spells():
     """基础魔法咒语展示"""
     print("== 🌱 基础魔法咒语展示 ==")
-    
+
     # 1. 普通魔法符文
     print("\n1. 普通魔法符文：")
     pattern = "hello"
@@ -30,7 +31,7 @@ def basic_spells():
     print(f"   咒语: {pattern}")
     print(f"   目标: '{text}'")
     print(f"   结果: {'匹配成功' if re.match(pattern, text) else '匹配失败'}")
-    
+
     # 2. 特殊魔法符号（元字符）
     print("\n2. 特殊魔法符号（元字符）：")
     # 匹配任意单个字符
@@ -39,14 +40,14 @@ def basic_spells():
     print(f"   咒语: {pattern} (匹配'h'后面跟任意字符再跟't')")
     print(f"   目标: '{text}'")
     print(f"   结果: {'匹配成功' if re.match(pattern, text) else '匹配失败'}")
-    
+
     # 匹配0次或多次
     pattern = "ab*"
     text = "abb"
     print(f"\n   咒语: {pattern} (匹配'a'后面跟0个或多个'b')")
     print(f"   目标: '{text}'")
     print(f"   结果: {'匹配成功' if re.match(pattern, text) else '匹配失败'}")
-    
+
     # 3. 快捷魔法咒语（字符类简写）
     print("\n3. 快捷魔法咒语（字符类简写）：")
     # 匹配数字
@@ -56,7 +57,7 @@ def basic_spells():
     print(f"   咒语: {pattern} (匹配一个或多个数字)")
     print(f"   目标: '{text}'")
     print(f"   结果: 找到 {result}")
-    
+
     # 匹配单词
     pattern = "\\w+"
     text = "Hello, world!"
@@ -64,7 +65,7 @@ def basic_spells():
     print(f"\n   咒语: {pattern} (匹配单词字符)")
     print(f"   目标: '{text}'")
     print(f"   结果: 找到 {result}")
-    
+
     # 4. 破除魔法的咒语（转义字符）
     print("\n4. 破除魔法的咒语（转义字符）：")
     pattern = "\\."
@@ -72,8 +73,9 @@ def basic_spells():
     print(f"   咒语: {pattern} (匹配点号本身)")
     print(f"   目标: '{text}'")
     print(f"   结果: {'匹配成功' if re.search(pattern, text) else '匹配失败'}")
-    
+
     print("\n📜 基础魔法咒语展示完毕！\n")
+
 
 if __name__ == "__main__":
     basic_spells()

@@ -16,10 +16,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -27,12 +29,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -44,6 +48,7 @@ def show_magic_intro():
     time.sleep(0.5)
     animate_text("让我们开始这段奇妙的魔法之旅吧！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()

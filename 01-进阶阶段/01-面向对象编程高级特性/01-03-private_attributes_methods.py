@@ -6,7 +6,8 @@ Python魔法学院 - 面向对象编程高级特性示例代码
 """
 
 # ========== 私有属性与私有方法 ==========
-print("\n" + "="*50 + " 私有属性与私有方法 " + "="*50)
+print("\n" + "=" * 50 + " 私有属性与私有方法 " + "=" * 50)
+
 
 class CarPrivate:
     def __init__(self):
@@ -30,18 +31,22 @@ class CarPrivate:
         # 通过公共方法访问私有属性
         return self.__max_speed
 
+
 car_private = CarPrivate()
 car_private.start_engine()
-print(f"检查引擎状态: {car_private._check_engine()}")  # 不建议这样做，但可以访问
+print(
+    f"检查引擎状态: {car_private._check_engine()}"
+)  # 不建议这样做，但可以访问
 print(f"最大速度: {car_private.get_max_speed()}")
 
-print("\n" + "="*30 + " Python私有机制说明 " + "="*30)
+print("\n" + "=" * 30 + " Python私有机制说明 " + "=" * 30)
 print("以双下划线开头(__)的属性/方法会被Python重命名")
 print("例如: __max_speed 变成 _CarPrivate__max_speed")
 print("这是一种名称混淆，而不是真正的访问控制")
 
 # 属性访问控制示例
-print("\n" + "="*30 + " 属性访问控制 - @property装饰器 " + "="*30)
+print("\n" + "=" * 30 + " 属性访问控制 - @property装饰器 " + "=" * 30)
+
 
 class CarProperty:
     def __init__(self, brand):
@@ -68,6 +73,7 @@ class CarProperty:
         self._speed = 0
         print("速度已重置为0")
 
+
 car_property = CarProperty("Mercedes")
 car_property.speed = 100  # 使用setter
 print(car_property.speed)  # 使用getter
@@ -87,7 +93,7 @@ except ValueError as e:
 del car_property.speed
 print(car_property.speed)  # 速度已被重置
 
-print("\n" + "="*30 + " 封装原则 " + "="*30)
+print("\n" + "=" * 30 + " 封装原则 " + "=" * 30)
 print("1. 使用私有属性存储数据")
 print("2. 使用@property提供受控的访问")
 print("3. 使用setter进行数据验证")

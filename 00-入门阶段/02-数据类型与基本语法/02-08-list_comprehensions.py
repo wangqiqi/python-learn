@@ -16,12 +16,13 @@
 # 导入必要的魔法卷轴
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     """展示神秘的魔法开场动画"""
     magic_sparks = ["✨", "🌟", "💫", "⚡"]
     for spark in magic_sparks * 2:
-        print(spark, end=' ', flush=True)
+        print(spark, end=" ", flush=True)
         time.sleep(0.2)
     print()
     time.sleep(0.5)
@@ -30,17 +31,20 @@ def show_magic_intro():
     print("它是一种优雅、高效的列表创建方式，让你的代码更加简洁强大！\n")
     time.sleep(1)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
 
+
 def show_title(title):
     """显示带装饰的标题"""
     print("\n" + "*" * 50)
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
+
 
 # 启动魔法展示
 show_magic_intro()
@@ -52,12 +56,12 @@ show_title("⚡ 列表推导式 - 高效列表魔法")
 print_with_delay("✨ 使用传统方法创建平方数列表：")
 squares_traditional = []
 for i in range(1, 6):
-    squares_traditional.append(i ** 2)
+    squares_traditional.append(i**2)
 print_with_delay(f"平方数列表: {squares_traditional}")
 
 # 使用列表推导式创建平方数列表
 print_with_delay("\n✨ 使用列表推导式创建平方数列表：")
-squares_comp = [i ** 2 for i in range(1, 6)]
+squares_comp = [i**2 for i in range(1, 6)]
 print_with_delay(f"平方数列表: {squares_comp}")
 print_with_delay("哇！只用一行代码就完成了同样的任务！")
 

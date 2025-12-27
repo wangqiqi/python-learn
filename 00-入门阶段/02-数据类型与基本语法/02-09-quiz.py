@@ -17,12 +17,13 @@
 # 导入必要的魔法卷轴
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     """展示神秘的魔法开场动画"""
     magic_sparks = ["✨", "🌟", "💫", "⚡"]
     for spark in magic_sparks * 2:
-        print(spark, end=' ', flush=True)
+        print(spark, end=" ", flush=True)
         time.sleep(0.2)
     print()
     time.sleep(0.5)
@@ -31,11 +32,13 @@ def show_magic_intro():
     print("只有通过考验的学徒，才能继续学习更高级的魔法！\n")
     time.sleep(1)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带装饰的标题"""
@@ -43,14 +46,15 @@ def show_title(title):
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
 
+
 def ask_question(question, options, correct_answer):
     """提出问题并获取用户答案"""
     print_with_delay(question)
-    
+
     # 显示选项
     for i, option in enumerate(options, 1):
         print_with_delay(f"{i}. {option}")
-    
+
     # 获取用户输入
     while True:
         try:
@@ -61,14 +65,16 @@ def ask_question(question, options, correct_answer):
                 print_with_delay("无效的选项，请重新输入！")
         except ValueError:
             print_with_delay("请输入有效的数字！")
-    
+
     # 检查答案
     is_correct = user_answer == correct_answer
     if is_correct:
         print_with_delay("✨ 恭喜你，答对了！\n")
     else:
-        print_with_delay(f"❌ 答错了！正确答案是 {correct_answer}. {options[correct_answer-1]}\n")
-    
+        print_with_delay(
+            f"❌ 答错了！正确答案是 {correct_answer}. {options[correct_answer-1]}\n"
+        )
+
     return is_correct
 
 
@@ -97,7 +103,12 @@ if ask_question(question2, options2, correct2):
 
 # 问题3
 question3 = "3. 以下哪个是创建字符串的正确方式？"
-options3 = ["string = 'Hello'", "string = (Hello)", "string = [Hello]", "string = {Hello}"]
+options3 = [
+    "string = 'Hello'",
+    "string = (Hello)",
+    "string = [Hello]",
+    "string = {Hello}",
+]
 correct3 = 1
 if ask_question(question3, options3, correct3):
     score += 1

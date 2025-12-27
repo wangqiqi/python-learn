@@ -6,20 +6,22 @@ Python魔法学院 - 生成器、迭代器和协程示例代码
 """
 
 # ========== 高级生成器特性 ==========
-print("\n" + "="*50 + " 高级生成器特性 " + "="*50)
+print("\n" + "=" * 50 + " 高级生成器特性 " + "=" * 50)
 
 # 1. 生成器的send()方法
 print("1. 生成器的send()方法:")
+
 
 def accumulator():
     """累加器生成器，可以接收外部输入"""
     total = 0
     while True:
-        value = (yield total)  # 接收外部发送的值
+        value = yield total  # 接收外部发送的值
         if value is not None:
             total += value
         else:
             break
+
 
 print("send()方法演示:")
 gen = accumulator()
@@ -41,11 +43,12 @@ except StopIteration:
 # 2. 生成器的throw()方法
 print("\n2. 生成器的throw()方法:")
 
+
 def error_handling_generator():
     """可以处理异常的生成器"""
     try:
         while True:
-            value = (yield "ready")
+            value = yield "ready"
             print(f"收到值: {value}")
     except ValueError as e:
         print(f"生成器中捕获异常: {e}")
@@ -54,6 +57,7 @@ def error_handling_generator():
         print("生成器被关闭")
         # 执行清理工作
         print("执行清理工作...")
+
 
 print("throw()方法演示:")
 gen = error_handling_generator()
@@ -68,17 +72,19 @@ gen.close()
 # 3. 生成器的close()方法
 print("\n3. 生成器的close()方法:")
 
+
 def cleanup_generator():
     """演示清理工作的生成器"""
     try:
         count = 0
         while True:
             count += 1
-            value = (yield f"计数: {count}")
+            value = yield f"计数: {count}"
             print(f"收到: {value}")
     finally:
         print("生成器被关闭，正在清理...")
         print("清理完成！")
+
 
 print("close()方法演示:")
 gen = cleanup_generator()
@@ -92,10 +98,12 @@ gen.close()  # 关闭生成器，会触发finally块
 # 4. 子生成器和委托生成器
 print("\n4. 子生成器和委托生成器:")
 
+
 def sub_generator(name):
     """子生成器"""
     for i in range(3):
         yield f"{name}: {i}"
+
 
 def delegating_generator():
     """委托生成器，使用yield from"""
@@ -107,6 +115,7 @@ def delegating_generator():
 
     yield "委托结束"
 
+
 print("委托生成器演示:")
 for item in delegating_generator():
     print(item)
@@ -114,11 +123,13 @@ for item in delegating_generator():
 # 5. 生成器的管道模式
 print("\n5. 生成器的管道模式:")
 
+
 def producer():
     """生产者生成器"""
     for i in range(5):
         print(f"生产: {i}")
         yield i
+
 
 def processor(generator):
     """处理器生成器"""
@@ -127,12 +138,14 @@ def processor(generator):
         print(f"处理: {item} -> {processed}")
         yield processed
 
+
 def consumer(generator):
     """消费者生成器"""
     for item in generator:
         result = item + 10
         print(f"消费: {item} -> {result}")
         yield result
+
 
 print("生成器管道演示:")
 # 创建管道
@@ -144,6 +157,7 @@ for final_result in pipeline:
 
 # 6. 生成器的状态管理
 print("\n6. 生成器的状态管理:")
+
 
 class GeneratorManager:
     """生成器管理器"""
@@ -171,7 +185,7 @@ class GeneratorManager:
             return next(self.generator)
         except StopIteration as e:
             self.is_running = False
-            return e.value if hasattr(e, 'value') else None
+            return e.value if hasattr(e, "value") else None
 
     def send(self, value):
         """发送值给生成器"""
@@ -186,12 +200,13 @@ class GeneratorManager:
             self.generator.close()
             self.is_running = False
 
+
 def stateful_generator():
     """有状态的生成器"""
     state = {"count": 0, "total": 0}
 
     while True:
-        command = (yield state.copy())
+        command = yield state.copy()
 
         if command == "increment":
             state["count"] += 1
@@ -201,6 +216,7 @@ def stateful_generator():
             state["total"] = 0
         elif command == "stop":
             break
+
 
 print("生成器状态管理演示:")
 manager = GeneratorManager(stateful_generator).start()
@@ -219,13 +235,14 @@ manager.close()
 # 7. 生成器的异常处理
 print("\n7. 生成器的异常处理:")
 
+
 def robust_generator():
     """健壮的生成器，处理各种异常"""
     try:
         count = 0
         while True:
             try:
-                value = (yield f"当前计数: {count}")
+                value = yield f"当前计数: {count}"
 
                 if value == "error":
                     raise ValueError("用户请求的错误")
@@ -245,6 +262,7 @@ def robust_generator():
         print("生成器正常退出")
     finally:
         print("执行最终清理")
+
 
 print("异常处理生成器演示:")
 gen = robust_generator()
@@ -269,6 +287,7 @@ print("\n8. 生成器的内存效率:")
 
 import sys
 
+
 def memory_comparison():
     """比较列表和生成器的内存使用"""
 
@@ -282,7 +301,11 @@ def memory_comparison():
 
     print(f"列表内存使用: {list_size} bytes")
     print(f"生成器内存使用: {gen_size} bytes")
-    print(f"内存效率差异: {gen_size/list_size:.1f}" if list_size > 0 else "内存效率差异: 无法计算")
+    print(
+        f"内存效率差异: {gen_size/list_size:.1f}"
+        if list_size > 0
+        else "内存效率差异: 无法计算"
+    )
     # 实际使用
     print("使用列表的前10个元素:")
     for i, value in enumerate(big_list[:10]):
@@ -294,9 +317,10 @@ def memory_comparison():
             break
         print(f"  {i}: {value}")
 
+
 memory_comparison()
 
-print("\n" + "="*30 + " 高级生成器特性总结 " + "="*30)
+print("\n" + "=" * 30 + " 高级生成器特性总结 " + "=" * 30)
 print("1. send()方法：向生成器发送值")
 print("2. throw()方法：在生成器中引发异常")
 print("3. close()方法：关闭生成器并执行清理")

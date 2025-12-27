@@ -18,10 +18,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -29,12 +31,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -46,6 +50,7 @@ def show_magic_intro():
     time.sleep(0.5)
     animate_text("掌握持续魔法，让你的程序拥有持久运行的能力！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()
@@ -105,10 +110,10 @@ while guess_count < max_guesses:
     # 但为了演示，我们直接使用预设的值
     guess = 7  # 假设用户猜对了
     guess_count += 1
-    
+
     print_with_delay(f"\n第{guess_count}次猜测：")
     print_with_delay(f"  你猜的是：{guess}")
-    
+
     if guess == secret_number:
         print_with_delay(f"  🎉 恭喜你猜对了！答案就是{secret_number}。")
         print_with_delay(f"  你一共猜了{guess_count}次。")
@@ -146,9 +151,9 @@ while True:
         command = "status"
     else:
         command = "quit"
-    
+
     print_with_delay(f"\n> 你输入的命令是：{command}")
-    
+
     if command == "help":
         print_with_delay("  📚 帮助信息：这是一个演示程序。")
     elif command == "status":
@@ -158,7 +163,7 @@ while True:
         break  # 跳出无限循环
     else:
         print_with_delay("  ❌ 未知命令，请输入'help'获取帮助。")
-    
+
     if loop_count >= 3:
         break  # 防止无限循环
 
@@ -175,13 +180,13 @@ while True:
     # 在实际应用中，这里应该让用户输入数字
     # 但为了演示，我们使用预设的数字
     number = 10 if total == 0 else 5 if total == 10 else 0
-    
+
     print_with_delay(f"\n> 输入的数字是：{number}")
-    
+
     if number == 0:
         print_with_delay("  🔄 计算结束。")
         break
-    
+
     total += number
     print_with_delay(f"  🔢 当前总和：{total}")
 
@@ -221,4 +226,6 @@ print_with_delay("✅ while循环与for循环的区别")
 print_with_delay("✅ while循环的实际应用场景")
 
 print_with_delay("\n现在，你已经掌握了使用while循环的能力！")
-print_with_delay("下一课，我们将学习如何使用break和continue语句控制循环的流程！ 🚀")
+print_with_delay(
+    "下一课，我们将学习如何使用break和continue语句控制循环的流程！ 🚀"
+)

@@ -13,8 +13,9 @@
 - 注意迭代器的状态管理
 - 理解迭代器只能遍历一次的特性
 """
-import time
 import sys
+import time
+
 
 # 魔法加载动画
 def magic_loader(title):
@@ -26,6 +27,7 @@ def magic_loader(title):
         sys.stdout.flush()
     print("\n✅ 魔法加载完成！\n")
 
+
 # 欢迎来到魔法学院数据流动系
 print("# 🧙‍♂️ 欢迎来到Python魔法学院数据流动系\n")
 print("在这个神奇的魔法系中，我们将学习如何创造自己的迭代器魔法！\n")
@@ -36,34 +38,41 @@ magic_loader("自定义迭代器魔法")
 print("# ✨ 高级魔法：自定义迭代器\n")
 print("## 📜 自定义迭代器的魔法原理\n")
 print("要创建一个自定义迭代器，你需要实现两个核心魔法方法：")
-print("1. `__iter__()`: 返回迭代器本身\n2. `__next__()`: 返回下一个元素，如果没有更多元素则抛出`StopIteration`异常\n")
+print(
+    "1. `__iter__()`: 返回迭代器本身\n2. `__next__()`: 返回下一个元素，如果没有更多元素则抛出`StopIteration`异常\n"
+)
 
 print("## 🧪 魔法实践：创建自定义迭代器\n")
 
 # 创建一个自定义迭代器类
 print("### 魔法实践1：魔法能量计数器\n")
+
+
 class MagicCounter:
     """一个简单的魔法能量计数器迭代器"""
+
     def __init__(self, start, end, step=1):
         """初始化魔法计数器"""
         self.start = start  # 起始魔法值
-        self.end = end      # 结束魔法值
-        self.step = step    # 魔法步长
+        self.end = end  # 结束魔法值
+        self.step = step  # 魔法步长
         self.current = start  # 当前魔法值
-        
+
     def __iter__(self):
         """返回迭代器自身"""
         return self
-        
+
     def __next__(self):
         """返回下一个魔法值"""
-        if (self.step > 0 and self.current > self.end) or \
-           (self.step < 0 and self.current < self.end):
+        if (self.step > 0 and self.current > self.end) or (
+            self.step < 0 and self.current < self.end
+        ):
             raise StopIteration("魔法能量耗尽！")
-        
+
         value = self.current
         self.current += self.step
         return value
+
 
 # 测试自定义迭代器
 print("创建一个从1到5的魔法能量计数器：")
@@ -82,28 +91,31 @@ print()
 
 print("## 🧪 魔法实战：斐波那契数列迭代器\n")
 
+
 # 创建一个斐波那契数列迭代器
 class FibonacciIterator:
     """斐波那契数列迭代器"""
+
     def __init__(self, max_count):
         """初始化斐波那契迭代器"""
         self.max_count = max_count  # 最大元素数量
-        self.count = 0              # 当前计数
-        self.a, self.b = 0, 1       # 斐波那契数列的前两个数
-        
+        self.count = 0  # 当前计数
+        self.a, self.b = 0, 1  # 斐波那契数列的前两个数
+
     def __iter__(self):
         """返回迭代器自身"""
         return self
-        
+
     def __next__(self):
         """返回下一个斐波那契数"""
         if self.count >= self.max_count:
             raise StopIteration("斐波那契魔法已耗尽！")
-        
+
         value = self.a
         self.a, self.b = self.b, self.a + self.b
         self.count += 1
         return value
+
 
 # 测试斐波那契迭代器
 print("创建一个生成10个斐波那契数的迭代器：")
@@ -115,33 +127,37 @@ print()
 
 print("## 🧪 魔法挑战：自定义字符串迭代器\n")
 
+
 # 创建一个自定义字符串迭代器
 class MagicStringIterator:
     """自定义字符串迭代器，可以按特定方式遍历字符串"""
+
     def __init__(self, text, reverse=False):
         """初始化字符串迭代器"""
-        self.text = text          # 原始文本
-        self.reverse = reverse    # 是否反向遍历
-        self.position = 0         # 当前位置
+        self.text = text  # 原始文本
+        self.reverse = reverse  # 是否反向遍历
+        self.position = 0  # 当前位置
         if reverse:
             self.position = len(text) - 1
-        
+
     def __iter__(self):
         """返回迭代器自身"""
         return self
-        
+
     def __next__(self):
         """返回下一个字符"""
-        if (self.reverse and self.position < 0) or \
-           (not self.reverse and self.position >= len(self.text)):
+        if (self.reverse and self.position < 0) or (
+            not self.reverse and self.position >= len(self.text)
+        ):
             raise StopIteration("字符串魔法已耗尽！")
-        
+
         char = self.text[self.position]
         if self.reverse:
             self.position -= 1
         else:
             self.position += 1
         return char
+
 
 # 测试自定义字符串迭代器
 print("正向遍历魔法咒语：")
@@ -163,40 +179,47 @@ print()
 print("## 🧠 魔法知识：迭代器与可迭代对象的区别\n")
 print("在Python魔法世界中，迭代器和可迭代对象是两个不同的概念：")
 print("- **可迭代对象**：实现了`__iter__()`方法的对象，可以产生一个迭代器")
-print("- **迭代器**：实现了`__iter__()`和`__next__()`方法的对象，可以逐个返回元素")
+print(
+    "- **迭代器**：实现了`__iter__()`和`__next__()`方法的对象，可以逐个返回元素"
+)
 print()
 print("让我们通过一个例子来理解它们的区别：")
+
 
 # 示例：迭代器和可迭代对象的区别
 class MagicCollection:
     """一个可迭代的魔法集合"""
+
     def __init__(self, items):
         """初始化魔法集合"""
         self.items = items
-        
+
     def __iter__(self):
         """返回一个新的迭代器"""
         return MagicCollectionIterator(self.items)
 
+
 class MagicCollectionIterator:
     """魔法集合的迭代器"""
+
     def __init__(self, items):
         """初始化迭代器"""
         self.items = items
         self.index = 0
-        
+
     def __iter__(self):
         """返回迭代器自身"""
         return self
-        
+
     def __next__(self):
         """返回下一个元素"""
         if self.index >= len(self.items):
             raise StopIteration
-        
+
         item = self.items[self.index]
         self.index += 1
         return item
+
 
 # 测试迭代器和可迭代对象的区别
 print("创建一个魔法集合（可迭代对象）：")
@@ -219,11 +242,14 @@ print("5. **分离设计**：将可迭代对象和迭代器分离设计，可以
 
 # 关闭魔法学院数据流动系
 print("# 正在关闭魔法学院数据流动系...")
+
+
 def magic_ender():
     for i in range(10):
         time.sleep(0.1)
         sys.stdout.write(f"\r✨ 魔法卸载中 {'▓' * i}{'░' * (10 - i)} {i*10}% ")
         sys.stdout.flush()
     print("\n✅ 魔法学院数据流动系已关闭！")
+
 
 magic_ender()

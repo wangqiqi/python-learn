@@ -11,7 +11,9 @@
 - 练习时注意比较运算符的优先级
 - 可尝试将布尔逻辑应用于实际问题判断
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -25,17 +27,20 @@ def show_magic_intro():
     print("\n" + "*" * 40)
     time.sleep(0.5)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
 
+
 def show_title(title):
     """显示带装饰的标题"""
     print("\n" + "*" * 50)
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
+
 
 # 启动魔法开场动画
 show_magic_intro()

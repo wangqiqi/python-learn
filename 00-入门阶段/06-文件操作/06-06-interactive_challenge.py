@@ -14,17 +14,22 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python文件操作魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
-    
-    print("🧙‍♂️ 今天是一个魔法挑战！\n让我们创建属于自己的魔法咒语书，\n展示你学习的文件操作魔法！\n")
+
+    print(
+        "🧙‍♂️ 今天是一个魔法挑战！\n让我们创建属于自己的魔法咒语书，\n展示你学习的文件操作魔法！\n"
+    )
+
 
 show_magic_intro()
+
 
 # 炫酷的加载动画
 def loading_spell(message):
@@ -36,6 +41,7 @@ def loading_spell(message):
     time.sleep(0.5)
     print(" ✨")
 
+
 # 9. 互动小挑战：创建你自己的魔法咒语书！
 print("\n===== 9. 互动小挑战：创建你自己的魔法咒语书！ 🎯 ======")
 print("\n🧙‍♂️ 现在轮到你施展魔法了！请完成以下挑战：")
@@ -45,7 +51,8 @@ print("3. 使用不同的读取方法查看你的魔法书内容")
 
 # 提供一个简单的示例代码框架
 print("\n💡 这里有个示例代码框架，你可以参考：")
-print("""
+print(
+    """
 # 创建你的魔法咒语书
 with open("my_personal_spellbook.txt", "w", encoding="utf-8") as my_spellbook:
     my_spellbook.write("✨ 我的专属魔法咒语：XXX！\n")
@@ -56,7 +63,8 @@ with open("my_personal_spellbook.txt", "w", encoding="utf-8") as my_spellbook:
 with open("my_personal_spellbook.txt", "r", encoding="utf-8") as my_spellbook:
     print("\n📜 我的魔法咒语书内容：")
     print(my_spellbook.read())
-""")
+"""
+)
 
 # 结束动画
 loading_spell("感谢来到魔法书图书馆")

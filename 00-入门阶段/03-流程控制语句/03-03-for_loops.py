@@ -17,10 +17,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -28,12 +30,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -45,6 +49,7 @@ def show_magic_intro():
     time.sleep(0.5)
     animate_text("掌握循环魔法，让你的代码变得更加高效和强大！", 0.05)
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()
@@ -60,7 +65,7 @@ show_title("✅ for循环遍历列表 - 依次处理每个元素")
 print_with_delay("for循环就像一个传送带，依次处理列表中的每个元素！")
 
 # 示例1：遍历水果列表
-fruits = ['苹果', '香蕉', '橙子', '葡萄', '西瓜']
+fruits = ["苹果", "香蕉", "橙子", "葡萄", "西瓜"]
 
 print_with_delay("🍎 水果店里有：")
 for fruit in fruits:
@@ -68,11 +73,11 @@ for fruit in fruits:
 
 print_with_delay("\n我来品尝一下这些水果：")
 for fruit in fruits:
-    if fruit == '苹果':
+    if fruit == "苹果":
         print_with_delay(f"🍎 我喜欢吃{fruit}，又脆又甜！")
-    elif fruit == '香蕉':
+    elif fruit == "香蕉":
         print_with_delay(f"🍌 {fruit}是我的最爱，软软糯糯的！")
-    elif fruit == '橙子':
+    elif fruit == "橙子":
         print_with_delay(f"🍊 {fruit}富含维生素C，对身体好！")
     else:
         print_with_delay(f"😋 这个{fruit}也很不错！")
@@ -104,7 +109,9 @@ message = "Hello, Python World!"
 search_char = "o"
 count = 0
 
-print_with_delay(f"\n统计字符串 '{message}' 中字母 '{search_char}' 出现的次数：")
+print_with_delay(
+    f"\n统计字符串 '{message}' 中字母 '{search_char}' 出现的次数："
+)
 for char in message:
     if char == search_char:
         count += 1

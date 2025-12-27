@@ -6,50 +6,65 @@ Python魔法学院 - 异常处理进阶示例代码
 """
 
 # ========== API错误处理案例 ==========
-print("\n" + "="*50 + " API错误处理案例 " + "="*50)
+print("\n" + "=" * 50 + " API错误处理案例 " + "=" * 50)
 
 import json
 import time
 from typing import Dict, Any, Optional
 
+
 # 自定义API异常
 class APIError(Exception):
     """API基础异常"""
-    def __init__(self, message: str, status_code: int = 500, error_code: str = None):
+
+    def __init__(
+        self, message: str, status_code: int = 500, error_code: str = None
+    ):
         super().__init__(message)
         self.status_code = status_code
         self.error_code = error_code
 
+
 class AuthenticationError(APIError):
     """认证错误"""
+
     def __init__(self, message: str = "认证失败"):
         super().__init__(message, 401, "AUTHENTICATION_FAILED")
 
+
 class AuthorizationError(APIError):
     """授权错误"""
+
     def __init__(self, message: str = "权限不足"):
         super().__init__(message, 403, "AUTHORIZATION_FAILED")
 
+
 class ValidationError(APIError):
     """数据验证错误"""
+
     def __init__(self, message: str, field: str = None):
         super().__init__(message, 400, "VALIDATION_ERROR")
         self.field = field
 
+
 class NotFoundError(APIError):
     """资源未找到错误"""
+
     def __init__(self, resource: str, resource_id: str = None):
         message = f"{resource}不存在"
         if resource_id:
             message = f"{resource} '{resource_id}' 不存在"
         super().__init__(message, 404, "NOT_FOUND")
 
+
 class RateLimitError(APIError):
     """请求频率限制错误"""
+
     def __init__(self, retry_after: int = 60):
         message = f"请求过于频繁，请在{retry_after}秒后重试"
         super().__init__(message, 429, "RATE_LIMIT_EXCEEDED")
         self.retry_after = retry_after
+
 
 # API响应类
 class APIResponse:
@@ -69,12 +84,13 @@ class APIResponse:
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), ensure_ascii=False, indent=2)
 
+
 # 用户服务类
 class UserService:
     def __init__(self):
         self.users = {
             "1": {"id": "1", "name": "张三", "email": "zhangsan@example.com"},
-            "2": {"id": "2", "name": "李四", "email": "lisi@example.com"}
+            "2": {"id": "2", "name": "李四", "email": "lisi@example.com"},
         }
         self.request_count = 0
         self.last_request_time = time.time()
@@ -113,17 +129,23 @@ class UserService:
             return APIResponse(True, user)
 
         except APIError as e:
-            return APIResponse(False, error={
-                "code": e.error_code,
-                "message": str(e),
-                "status_code": e.status_code
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": e.error_code,
+                    "message": str(e),
+                    "status_code": e.status_code,
+                },
+            )
         except Exception as e:
-            return APIResponse(False, error={
-                "code": "INTERNAL_ERROR",
-                "message": "服务器内部错误",
-                "status_code": 500
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": "INTERNAL_ERROR",
+                    "message": "服务器内部错误",
+                    "status_code": 500,
+                },
+            )
 
     def create_user(self, user_data: Dict, token: str) -> APIResponse:
         """创建用户API"""
@@ -157,27 +179,35 @@ class UserService:
             new_user = {
                 "id": user_id,
                 "name": user_data["name"],
-                "email": user_data["email"]
+                "email": user_data["email"],
             }
             self.users[user_id] = new_user
 
             return APIResponse(True, new_user)
 
         except APIError as e:
-            return APIResponse(False, error={
-                "code": e.error_code,
-                "message": str(e),
-                "status_code": e.status_code,
-                "field": getattr(e, 'field', None)
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": e.error_code,
+                    "message": str(e),
+                    "status_code": e.status_code,
+                    "field": getattr(e, "field", None),
+                },
+            )
         except Exception as e:
-            return APIResponse(False, error={
-                "code": "INTERNAL_ERROR",
-                "message": "服务器内部错误",
-                "status_code": 500
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": "INTERNAL_ERROR",
+                    "message": "服务器内部错误",
+                    "status_code": 500,
+                },
+            )
 
-    def update_user(self, user_id: str, user_data: Dict, token: str) -> APIResponse:
+    def update_user(
+        self, user_id: str, user_data: Dict, token: str
+    ) -> APIResponse:
         """更新用户信息API"""
         try:
             # 频率限制检查
@@ -206,25 +236,34 @@ class UserService:
             return APIResponse(True, self.users[user_id])
 
         except APIError as e:
-            return APIResponse(False, error={
-                "code": e.error_code,
-                "message": str(e),
-                "status_code": e.status_code,
-                "field": getattr(e, 'field', None)
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": e.error_code,
+                    "message": str(e),
+                    "status_code": e.status_code,
+                    "field": getattr(e, "field", None),
+                },
+            )
         except Exception as e:
-            return APIResponse(False, error={
-                "code": "INTERNAL_ERROR",
-                "message": "服务器内部错误",
-                "status_code": 500
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": "INTERNAL_ERROR",
+                    "message": "服务器内部错误",
+                    "status_code": 500,
+                },
+            )
+
 
 # API控制器
 class APIController:
     def __init__(self):
         self.user_service = UserService()
 
-    def handle_request(self, method: str, path: str, data: Dict = None, token: str = None) -> APIResponse:
+    def handle_request(
+        self, method: str, path: str, data: Dict = None, token: str = None
+    ) -> APIResponse:
         """处理API请求"""
         try:
             if method == "GET" and path.startswith("/users/"):
@@ -236,21 +275,30 @@ class APIController:
 
             elif method == "PUT" and path.startswith("/users/"):
                 user_id = path.split("/")[-1]
-                return self.user_service.update_user(user_id, data or {}, token or "")
+                return self.user_service.update_user(
+                    user_id, data or {}, token or ""
+                )
 
             else:
-                return APIResponse(False, error={
-                    "code": "NOT_FOUND",
-                    "message": "API端点不存在",
-                    "status_code": 404
-                })
+                return APIResponse(
+                    False,
+                    error={
+                        "code": "NOT_FOUND",
+                        "message": "API端点不存在",
+                        "status_code": 404,
+                    },
+                )
 
         except Exception as e:
-            return APIResponse(False, error={
-                "code": "INTERNAL_ERROR",
-                "message": "服务器内部错误",
-                "status_code": 500
-            })
+            return APIResponse(
+                False,
+                error={
+                    "code": "INTERNAL_ERROR",
+                    "message": "服务器内部错误",
+                    "status_code": 500,
+                },
+            )
+
 
 # 测试API
 def test_api():
@@ -261,10 +309,34 @@ def test_api():
         ("GET", "/users/1", None, "valid_token_123", "获取现有用户"),
         ("GET", "/users/999", None, "valid_token_123", "获取不存在的用户"),
         ("GET", "/users/1", None, "invalid_token", "无效token"),
-        ("POST", "/users", {"name": "王五", "email": "wangwu@example.com"}, "valid_token_123", "创建新用户"),
-        ("POST", "/users", {"name": "", "email": "test@example.com"}, "valid_token_123", "创建用户-验证失败"),
-        ("PUT", "/users/1", {"email": "newemail@example.com"}, "valid_token_123", "更新用户信息"),
-        ("PUT", "/users/999", {"name": "新名字"}, "valid_token_123", "更新不存在的用户"),
+        (
+            "POST",
+            "/users",
+            {"name": "王五", "email": "wangwu@example.com"},
+            "valid_token_123",
+            "创建新用户",
+        ),
+        (
+            "POST",
+            "/users",
+            {"name": "", "email": "test@example.com"},
+            "valid_token_123",
+            "创建用户-验证失败",
+        ),
+        (
+            "PUT",
+            "/users/1",
+            {"email": "newemail@example.com"},
+            "valid_token_123",
+            "更新用户信息",
+        ),
+        (
+            "PUT",
+            "/users/999",
+            {"name": "新名字"},
+            "valid_token_123",
+            "更新不存在的用户",
+        ),
     ]
 
     for method, path, data, token, description in test_cases:
@@ -280,10 +352,11 @@ def test_api():
             print("❌ 失败:")
             print(json.dumps(response.error, ensure_ascii=False, indent=2))
 
+
 if __name__ == "__main__":
     test_api()
 
-print("\n" + "="*30 + " API错误处理最佳实践 " + "="*30)
+print("\n" + "=" * 30 + " API错误处理最佳实践 " + "=" * 30)
 print("1. 使用有意义的HTTP状态码")
 print("2. 提供结构化的错误响应")
 print("3. 实现适当的认证和授权")

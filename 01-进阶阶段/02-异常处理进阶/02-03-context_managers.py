@@ -6,10 +6,11 @@ Python魔法学院 - 异常处理进阶示例代码
 """
 
 # ========== 上下文管理器与异常处理 ==========
-print("\n" + "="*50 + " 上下文管理器与异常处理 " + "="*50)
+print("\n" + "=" * 50 + " 上下文管理器与异常处理 " + "=" * 50)
 
 # 1. 基本的上下文管理器
 print("1. 基本的上下文管理器:")
+
 
 class FileManager:
     def __init__(self, filename, mode):
@@ -30,9 +31,12 @@ class FileManager:
         # 如果发生异常，返回False让异常继续传播
         # 返回True则抑制异常
         if exc_type:
-            print(f"在上下文管理器中检测到异常: {exc_type.__name__}: {exc_val}")
+            print(
+                f"在上下文管理器中检测到异常: {exc_type.__name__}: {exc_val}"
+            )
             return False  # 让异常继续传播
         return True
+
 
 # 使用基本的上下文管理器
 try:
@@ -46,6 +50,7 @@ except ValueError as e:
 print("\n2. 使用contextlib简化上下文管理器:")
 
 from contextlib import contextmanager
+
 
 @contextmanager
 def file_manager(filename, mode):
@@ -62,6 +67,7 @@ def file_manager(filename, mode):
             print(f"关闭文件: {filename}")
             file.close()
 
+
 # 使用装饰器版本的上下文管理器
 try:
     with file_manager("test2.txt", "w") as f:
@@ -71,6 +77,7 @@ except IOError as e:
     print(f"捕获到IO错误: {e}")
 
 print("\n3. 异常处理与资源管理的组合:")
+
 
 class DatabaseConnection:
     def __init__(self, db_name):
@@ -99,6 +106,7 @@ class DatabaseConnection:
             raise RuntimeError("查询执行失败")
         return f"查询结果: {query}"
 
+
 # 组合使用异常处理和上下文管理器
 def perform_database_operation(db_name, query):
     try:
@@ -116,6 +124,7 @@ def perform_database_operation(db_name, query):
         print(f"意外错误: {e}")
         raise
 
+
 # 测试正常情况
 print("\n正常情况:")
 perform_database_operation("my_db", "SELECT * FROM users")
@@ -129,6 +138,7 @@ except Exception as e:
 
 print("\n4. 多层上下文管理器的异常处理:")
 
+
 @contextmanager
 def transaction_manager(db_name):
     print(f"开始事务: {db_name}")
@@ -141,6 +151,7 @@ def transaction_manager(db_name):
     finally:
         print(f"清理事务资源: {db_name}")
 
+
 def complex_operation(db_name, operation_type):
     with DatabaseConnection(db_name) as db:
         with transaction_manager(db_name) as tx:
@@ -148,6 +159,7 @@ def complex_operation(db_name, operation_type):
             if operation_type == "fail":
                 raise ValueError("操作失败")
             return f"操作 {operation_type} 成功"
+
 
 # 测试多层上下文管理器
 print("\n多层上下文管理器 - 成功:")
@@ -165,6 +177,7 @@ except Exception as e:
 
 print("\n5. 异常处理装饰器:")
 
+
 def exception_handler(func):
     def wrapper(*args, **kwargs):
         try:
@@ -172,7 +185,9 @@ def exception_handler(func):
         except Exception as e:
             print(f"函数 {func.__name__} 执行失败: {e}")
             raise
+
     return wrapper
+
 
 @exception_handler
 def risky_function(operation):
@@ -183,6 +198,7 @@ def risky_function(operation):
             return f.read()
     else:
         return f"成功执行: {operation}"
+
 
 # 测试异常处理装饰器
 print("\n异常处理装饰器测试:")
@@ -195,7 +211,7 @@ for op in test_operations:
     except Exception as e:
         print(f"装饰器捕获到异常: {e}")
 
-print("\n" + "="*30 + " 上下文管理器最佳实践 " + "="*30)
+print("\n" + "=" * 30 + " 上下文管理器最佳实践 " + "=" * 30)
 print("1. 使用上下文管理器确保资源正确释放")
 print("2. 在__exit__中处理异常，但通常不要抑制")
 print("3. 使用contextlib简化上下文管理器创建")

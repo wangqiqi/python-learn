@@ -14,14 +14,16 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法元素炉的奇妙世界！✨")
     print("正在打开魔法书...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法书已完全打开！\n")
+
 
 show_magic_intro()
 

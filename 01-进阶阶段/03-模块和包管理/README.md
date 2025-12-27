@@ -9,6 +9,9 @@
 | 03-01-module_basics.py | 模块基础知识 | 模块导入、搜索路径、模块属性 |
 | 03-02-package_structure.py | 包的结构与设计 | 包的创建、组织、__init__.py的作用 |
 | 03-03-relative_imports.py | 相对导入与绝对导入 | 导入方式的区别、导入问题解决 |
+| 03-04-module_search_path.py | 模块搜索路径详解 | sys.path机制、PYTHONPATH、.pth文件、性能优化 |
+| 03-05-dynamic_imports.py | 动态导入 | importlib使用、插件系统、条件导入、延迟加载 |
+| 03-06-package_distribution.py | 包的发布与分发 | pyproject.toml配置、PyPI发布、版本管理、包维护 |
 
 ## 📝 使用指南
 

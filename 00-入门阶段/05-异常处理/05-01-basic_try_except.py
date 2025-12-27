@@ -13,17 +13,21 @@
 
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("🔮 欢迎来到Python异常处理魔法学院！")
     for i in range(5):
-        print("✨ " * (i+1), end="\r")
+        print("✨ " * (i + 1), end="\r")
         time.sleep(0.3)
     print("✨✨✨✨✨\n")
 
+
 show_magic_intro()
 
-print("🧙‍♂️ 今天我们将学习如何使用异常处理这一强大的防护魔法，\n让你的程序在面对各种意外情况时依然能够优雅地运行！\n")
+print(
+    "🧙‍♂️ 今天我们将学习如何使用异常处理这一强大的防护魔法，\n让你的程序在面对各种意外情况时依然能够优雅地运行！\n"
+)
 
 print("===== 🔰 基本的异常防护魔法：try-except =====")
 print("这个魔法可以帮助你的程序捕获并处理意外情况，就像魔法护盾一样！\n")
@@ -32,7 +36,9 @@ print("这个魔法可以帮助你的程序捕获并处理意外情况，就像�
 print("📜 正在施展'基础防护'魔法...")
 try:
     # 想象这里是一段可能会出错的魔法咒语
-    num1 = int(input("请输入一个数字："))  # 可能会引发ValueError（如果输入的不是数字）
+    num1 = int(
+        input("请输入一个数字：")
+    )  # 可能会引发ValueError（如果输入的不是数字）
     num2 = int(input("请输入另一个数字："))  # 可能会引发ValueError
     result = num1 / num2  # 可能会引发ZeroDivisionError（如果num2为0）
     print(f"✨ 魔法计算成功！结果：{result}")

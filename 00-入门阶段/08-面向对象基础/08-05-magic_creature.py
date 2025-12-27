@@ -14,14 +14,16 @@
 """
 import time
 
+
 # 魔法开场动画
 def show_magic_intro():
     print("✨ 欢迎来到魔法学院的咒语构造术课堂！✨")
     print("正在打开魔法书...")
     for i in range(5):
-        print("🔮" * (i+1), end="\r")
+        print("🔮" * (i + 1), end="\r")
         time.sleep(0.3)
     print("🔮🔮🔮🔮🔮 魔法书已完全打开！\n")
+
 
 show_magic_intro()
 
@@ -31,7 +33,10 @@ print("\n✨ 魔法卷轴已激活！准备好接受毕业考核了吗？\n")
 # 🎓 魔法学院毕业考核
 # =======================================================
 print("🎓 魔法学院毕业考核 - 创建你自己的魔法生物！\n")
-print("任务：创建一个你自己的魔法生物类，它可以发出独特的声音，并具有特殊的能力。\n")
+print(
+    "任务：创建一个你自己的魔法生物类，它可以发出独特的声音，并具有特殊的能力。\n"
+)
+
 
 # 示例实现：创建一个独特的魔法生物
 class MagicDragon:
@@ -40,23 +45,30 @@ class MagicDragon:
         self.color = color
         self.age = age
         self.hunger = 100  # 初始饱食度
-    
+
     def make_sound(self):
         print(f"{self.name}（{self.color}龙）发出震耳欲聋的吼声！")
-    
+
     def breathe_fire(self):
         if self.hunger >= 30:
             self.hunger -= 30
-            print(f"{self.name}喷出了一团{self.color}的火焰！" if self.color != "彩虹" else f"{self.name}喷出了一道彩虹火焰！")
+            print(
+                f"{self.name}喷出了一团{self.color}的火焰！"
+                if self.color != "彩虹"
+                else f"{self.name}喷出了一道彩虹火焰！"
+            )
         else:
             print(f"{self.name}太饿了，无法喷火！需要进食补充能量。")
-    
+
     def eat(self, food):
         self.hunger = min(100, self.hunger + 20)
         print(f"{self.name}享用了{food}，饱食度恢复到{self.hunger}%")
-    
+
     def display_status(self):
-        print(f"🐉 魔法龙状态：\n  名称：{self.name}\n  颜色：{self.color}\n  年龄：{self.age} 岁\n  饱食度：{self.hunger}%")
+        print(
+            f"🐉 魔法龙状态：\n  名称：{self.name}\n  颜色：{self.color}\n  年龄：{self.age} 岁\n  饱食度：{self.hunger}%"
+        )
+
 
 def demonstrate_magic_dragon():
     # 创建一只魔法龙
@@ -71,6 +83,7 @@ def demonstrate_magic_dragon():
     noctalis.breathe_fire()
     print()
 
+
 # 你的挑战：创建另一种魔法生物
 class MagicElf:
     def __init__(self, name, element, level):
@@ -78,7 +91,7 @@ class MagicElf:
         self.element = element  # 火、水、土、风、光、暗等
         self.level = level
         self.magic_power = 100 * level  # 魔力值与等级相关
-    
+
     def make_sound(self):
         element_sounds = {
             "火": "噼啪作响的火焰声",
@@ -86,11 +99,11 @@ class MagicElf:
             "土": "沉闷的震动声",
             "风": "轻盈的风声",
             "光": "清脆的铃铛声",
-            "暗": "低沉的嗡鸣声"
+            "暗": "低沉的嗡鸣声",
         }
         sound = element_sounds.get(self.element, "神秘的声音")
         print(f"{self.name}（{self.element}精灵）发出{sound}！")
-    
+
     def cast_element_spell(self):
         if self.magic_power >= 20:
             self.magic_power -= 20
@@ -100,31 +113,34 @@ class MagicElf:
                 "土": "一块坚硬的岩石",
                 "风": "一阵强劲的风刃",
                 "光": "一束耀眼的光芒",
-                "暗": "一团浓稠的黑暗"
+                "暗": "一团浓稠的黑暗",
             }
             attack = element_attacks.get(self.element, "一股神秘的能量")
             print(f"{self.name}释放了{attack}！")
         else:
             print(f"{self.name}魔力不足，需要休息恢复魔力！")
-    
+
     def meditate(self):
         self.magic_power = min(100 * self.level, self.magic_power + 30)
         print(f"{self.name}进入冥想状态，魔力值恢复到{self.magic_power}点！")
-    
+
     def display_status(self):
-        print(f"🧚‍♂️ 魔法精灵状态：\n  名称：{self.name}\n  元素属性：{self.element}\n  等级：{self.level}\n  魔力值：{self.magic_power}/{100 * self.level}")
+        print(
+            f"🧚‍♂️ 魔法精灵状态：\n  名称：{self.name}\n  元素属性：{self.element}\n  等级：{self.level}\n  魔力值：{self.magic_power}/{100 * self.level}"
+        )
+
 
 def demonstrate_magic_elf():
     # 创建一只魔法精灵
     phoenix = MagicElf("菲尼克斯", "光", 5)
     phoenix.display_status()
     phoenix.make_sound()
-    
+
     # 连续施展魔法
     print("\n连续施展元素魔法：")
     for _ in range(6):
         phoenix.cast_element_spell()
-    
+
     # 恢复魔力
     print("\n冥想恢复魔力：")
     phoenix.meditate()
@@ -132,13 +148,15 @@ def demonstrate_magic_elf():
     phoenix.display_status()
     print()
 
+
 # 运行示例演示
 def run_all_examples():
     print("🐉 示例1：魔法龙演示\n")
     demonstrate_magic_dragon()
-    
+
     print("🧚‍♂️ 示例2：魔法精灵演示\n")
     demonstrate_magic_elf()
+
 
 # 执行演示
 run_all_examples()
@@ -175,4 +193,6 @@ for i in range(3, 0, -1):
     print("🌟 " * i + "魔法卷轴即将关闭" + "..." * i)
     time.sleep(0.5)
 
-print("\n🧙‍♂️ 记住：创造是魔法的核心！通过面向对象编程，你可以创造出无限可能的魔法世界。继续你的编程冒险吧！")
+print(
+    "\n🧙‍♂️ 记住：创造是魔法的核心！通过面向对象编程，你可以创造出无限可能的魔法世界。继续你的编程冒险吧！"
+)

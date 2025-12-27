@@ -20,10 +20,12 @@
 # 导入必要的魔法卷轴
 import time
 
+
 def print_with_delay(text, delay=0.8):
     """打印文本并添加延迟，让输出更加平滑"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带有装饰线的标题"""
@@ -31,12 +33,14 @@ def show_title(title):
     print(f"{title}")
     print(f"{'-' * 50}")
 
+
 def animate_text(text, delay=0.03):
     """逐字显示文本，创造动画效果"""
     for char in text:
-        print(char, end='', flush=True)
+        print(char, end="", flush=True)
         time.sleep(delay)
     print()
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -46,8 +50,11 @@ def show_magic_intro():
     time.sleep(0.5)
     animate_text("在这里，你将学习如何在一个循环内部使用另一个循环！", 0.05)
     time.sleep(0.5)
-    animate_text("掌握嵌套循环的魔法，让你的代码能够处理更复杂的数据和图案！", 0.05)
+    animate_text(
+        "掌握嵌套循环的魔法，让你的代码能够处理更复杂的数据和图案！", 0.05
+    )
     print("✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨")
+
 
 # 启动魔法课程
 show_magic_intro()
@@ -55,7 +62,9 @@ show_magic_intro()
 show_title("🔍 什么是嵌套循环？")
 print_with_delay("嵌套循环是指在一个循环的内部再放置另一个循环：")
 print_with_delay("✅ 外层循环每执行一次，内层循环会执行完整的一轮")
-print_with_delay("✅ 可以是for循环嵌套for循环，while循环嵌套while循环，或者混合嵌套")
+print_with_delay(
+    "✅ 可以是for循环嵌套for循环，while循环嵌套while循环，或者混合嵌套"
+)
 print_with_delay("✅ 常用于处理二维数据，如矩阵、表格等")
 print_with_delay("✅ 也用于生成各种模式和图形")
 
@@ -96,7 +105,7 @@ print_with_delay("嵌套循环非常适合处理二维数据结构，如二维�
 magic_matrix = [
     ["✨", "🔮", "🧙‍♂️", "📚"],
     ["🧪", "⚗️", "🧹", "🧙‍♀️"],
-    ["🏰", "🏛️", "🔑", "🗝️"]
+    ["🏰", "🏛️", "🔑", "🗝️"],
 ]
 
 print_with_delay("遍历魔法矩阵中的所有元素：")
@@ -151,7 +160,9 @@ for i in range(n - 1, 0, -1):
 
 # for循环和while循环的混合嵌套
 show_title("🔄 for循环和while循环的混合嵌套")
-print_with_delay("我们还可以混合使用for循环和while循环，根据具体需求选择合适的循环类型。")
+print_with_delay(
+    "我们还可以混合使用for循环和while循环，根据具体需求选择合适的循环类型。"
+)
 
 # 示例6：混合嵌套循环模拟用户登录系统
 print_with_delay("\n示例6：混合嵌套循环模拟用户登录系统")
@@ -161,7 +172,7 @@ print_with_delay("模拟一个多用户的登录验证过程：")
 users = [
     {"username": "harry", "password": "potter"},
     {"username": "hermione", "password": "granger"},
-    {"username": "ron", "password": "weasley"}
+    {"username": "ron", "password": "weasley"},
 ]
 
 max_attempts = 3
@@ -170,7 +181,7 @@ attempt = 1
 # 模拟用户登录尝试
 while attempt <= max_attempts:  # 外层while循环控制尝试次数
     print_with_delay(f"\n第{attempt}次登录尝试：")
-    
+
     # 模拟用户输入
     if attempt == 1:
         input_username = "draco"
@@ -181,18 +192,21 @@ while attempt <= max_attempts:  # 外层while循环控制尝试次数
     else:
         input_username = "hermione"
         input_password = "granger"
-    
+
     print_with_delay(f"  用户名：{input_username}")
     print_with_delay(f"  密码：{'*' * len(input_password)}")
-    
+
     # 检查用户名和密码是否匹配
     login_successful = False
     for user in users:  # 内层for循环遍历用户数据库
-        if user["username"] == input_username and user["password"] == input_password:
+        if (
+            user["username"] == input_username
+            and user["password"] == input_password
+        ):
             print_with_delay(f"  🎉 登录成功！欢迎回来，{input_username}！")
             login_successful = True
             break  # 找到匹配的用户，退出for循环
-    
+
     if login_successful:
         break  # 登录成功，退出while循环
     else:
@@ -201,7 +215,7 @@ while attempt <= max_attempts:  # 外层while循环控制尝试次数
             print_with_delay(f"  你还有{max_attempts - attempt}次尝试机会")
         else:
             print_with_delay("  你已经用完了所有尝试机会")
-    
+
     attempt += 1
 
 # 嵌套循环的实际应用场景
@@ -239,7 +253,7 @@ print_with_delay("在图像处理中，嵌套循环常用于遍历图像的每�
 image = [
     [[255, 0, 0], [0, 255, 0], [0, 0, 255]],  # 第一行：红、绿、蓝
     [[255, 255, 0], [255, 0, 255], [0, 255, 255]],  # 第二行：黄、紫、青
-    [[128, 128, 128], [255, 255, 255], [0, 0, 0]]  # 第三行：灰、白、黑
+    [[128, 128, 128], [255, 255, 255], [0, 0, 0]],  # 第三行：灰、白、黑
 ]
 
 print_with_delay("遍历并处理图像中的每个像素：")
@@ -248,7 +262,9 @@ for i in range(len(image)):  # 遍历图像的每一行
         pixel = image[i][j]  # 获取当前像素的RGB值
         # 简单处理：计算像素的亮度（简化版）
         brightness = sum(pixel) // 3
-        print_with_delay(f"  像素({i},{j})的RGB值：{pixel}，亮度：{brightness}")
+        print_with_delay(
+            f"  像素({i},{j})的RGB值：{pixel}，亮度：{brightness}"
+        )
 
 # 嵌套循环的注意事项
 show_title("⚠️ 嵌套循环的注意事项")

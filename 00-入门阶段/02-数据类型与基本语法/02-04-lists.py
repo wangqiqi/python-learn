@@ -11,7 +11,9 @@
 - 练习时注意列表的可变性特性
 - 可尝试将不同类型的数据放入同一个魔法收纳盒中
 """
+
 import time
+
 
 # 魔法开场动画
 def show_magic_intro():
@@ -25,11 +27,13 @@ def show_magic_intro():
     print("\n" + "*" * 40)
     time.sleep(0.5)
 
+
 # 工具函数 - 让输出更有魔法感
 def print_with_delay(text, delay=0.8):
     """以一定延迟打印文本，使输出更有节奏感"""
     print(text)
     time.sleep(delay)
+
 
 def show_title(title):
     """显示带装饰的标题"""
@@ -37,14 +41,15 @@ def show_title(title):
     print(f"🚨 {title} 🚨")
     print("*" * 50 + "\n")
 
+
 # 启动魔法开场动画
 show_magic_intro()
 
 # 5. 列表（list） - 神奇的收纳盒
 show_title("📦 列表类型 - 神奇的收纳盒")
-fruits = ['苹果', '香蕉', '橙子', '葡萄']
+fruits = ["苹果", "香蕉", "橙子", "葡萄"]
 numbers = [1, 2, 3, 4, 5]
-mixed = ['小明', 25, True, 1.75]
+mixed = ["小明", 25, True, 1.75]
 
 print_with_delay(f"✨ 水果列表: {fruits}")
 print_with_delay(f"✨ 第一个水果: {fruits[0]}")
@@ -53,10 +58,10 @@ print_with_delay(f"✨ 最后一个水果: {fruits[-1]}")
 # 列表操作 - 收纳盒的魔法
 print_with_delay(f"✨ 列表长度: {len(fruits)}")
 
-fruits.append('西瓜')  # 添加元素
+fruits.append("西瓜")  # 添加元素
 print_with_delay(f"✨ 添加西瓜后: {fruits}")
 
-fruits.remove('香蕉')  # 删除元素
+fruits.remove("香蕉")  # 删除元素
 print_with_delay(f"✨ 删除香蕉后: {fruits}")
 
 # 尝试更多列表魔法
