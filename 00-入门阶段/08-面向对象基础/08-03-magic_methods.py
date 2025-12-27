@@ -131,7 +131,7 @@ def demonstrate_extended_magic_methods():
     print(f"合并后的口袋: {repr(merged_pocket)}")
     
     # 使用__contains__魔法
-    print(f"隐形衣在哈利的口袋里吗？{"隐形衣" in harry_pocket}")
+    print(f"隐形衣在哈利的口袋里吗？{'隐形衣' in harry_pocket}")
     
     # 使用__iter__魔法
     print("合并口袋中的所有物品：")

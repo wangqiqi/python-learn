@@ -155,20 +155,24 @@ students = {
 # 访问嵌套词典中的值
 print("\n✨ 深层获取咒语：访问嵌套词典中的值！")
 time.sleep(0.5)
-print(f"哈利波特的年龄: {students["哈利波特"]["age"]}")
-print(f"赫敏的第一门课程: {students["赫敏格兰杰"]["courses"][0]}")
+harry_age = students["哈利波特"]["age"]
+print(f"哈利波特的年龄: {harry_age}")
+hermione_course = students["赫敏格兰杰"]["courses"][0]
+print(f"赫敏的第一门课程: {hermione_course}")
 
 # 修改嵌套词典中的值
 print("\n✨ 深层修改咒语：修改嵌套词典中的值！")
 time.sleep(0.5)
 students["哈利波特"]["score"] = 98
-print(f"修改后哈利波特的成绩: {students["哈利波特"]["score"]}")
+harry_score = students["哈利波特"]["score"]
+print(f"修改后哈利波特的成绩: {harry_score}")
 
 # 添加嵌套词典中的新键值对
 print("\n✨ 深层添加咒语：向嵌套词典中添加新键值对！")
 time.sleep(0.5)
 students["罗恩韦斯莱"]["pet"] = "斑斑（老鼠）"
-print(f"添加宠物后罗恩的信息: {students["罗恩韦斯莱"]}")
+ron_info = students["罗恩韦斯莱"]
+print(f"添加宠物后罗恩的信息: {ron_info}")
 
 # =======================================================
 # 🎉 魔法词典学习完成！

@@ -18,6 +18,7 @@
 | [02-08-list_comprehensions.py](02-08-list_comprehensions.py) | 列表推导式 | 学习Python中高效创建列表的方法 |
 | [02-09-quiz.py](02-09-quiz.py) | 数据类型小测验 | 通过互动测验检验对数据类型的理解 |
 | [02-10-superhero_challenge.py](02-10-superhero_challenge.py) | 超级英雄挑战 | 综合运用数据类型创建复杂数据结构 |
+| [02-data_types.py](02-data_types.py) | 数据类型综合示例 | 包含所有数据类型的完整演示和魔法主题展示 |
 
 ## 🧙‍♂️ 学习建议
 

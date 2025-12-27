@@ -132,7 +132,8 @@ class SpellSystem:
         elif spell["type"] == "defense":
             # 防御提升效果
             caster["defense"] += spell["defense_boost"]
-            print(f"🛡️ {caster['name']} 施放了 {spell_name}，防御力提升了 {spell["defense_boost"]} 点！")
+            defense_boost = spell["defense_boost"]
+            print(f"🛡️ {caster['name']} 施放了 {spell_name}，防御力提升了 {defense_boost} 点！")
             
         elif spell["type"] == "utility":
             # 实用效果
