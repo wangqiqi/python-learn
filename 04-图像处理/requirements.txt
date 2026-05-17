@@ -1,0 +1,10 @@
+# 图像处理课程所需Python库
+opencv-python>=4.8.0
+numpy>=1.23.0
+matplotlib>=3.7.0
+Pillow>=10.0.0
+scikit-image>=0.21.0
+jupyter>=1.0.0
+opencv-contrib-python>=4.8.0  # 包含SIFT等专利算法
+scipy>=1.10.0  # 科学计算库
+pandas>=2.0.0  # 数据处理库，用于结果分析

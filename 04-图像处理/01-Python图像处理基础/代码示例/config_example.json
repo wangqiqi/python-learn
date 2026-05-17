@@ -1,0 +1,34 @@
+{
+    "input_dir": "./input_images",
+    "output_dir": "./output_images",
+    "operations": {
+        "resize": {
+            "enabled": true,
+            "width": 800,
+            "height": 600
+        },
+        "convert_format": {
+            "enabled": true,
+            "format": "JPEG"
+        },
+        "adjust_quality": {
+            "enabled": true,
+            "quality": 85
+        },
+        "enhance_color": {
+            "enabled": true,
+            "brightness": 1.1,
+            "contrast": 1.2,
+            "saturation": 1.0
+        },
+        "add_watermark": {
+            "enabled": true,
+            "text": "Processed by BatchImageProcessor",
+            "position": "bottom_right"
+        }
+    },
+    "parallel_processing": true,
+    "max_workers": 4,
+    "backup_original": true,
+    "generate_report": true
+}
